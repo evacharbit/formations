@@ -1,1134 +1,146 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="fr">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.7px Arial; -webkit-text-stroke: #000000}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
-    span.s1 {font-kerning: none}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Course · Plateforme de formation</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f; --bg2: #12121a; --bg3: #1a1a26; --card: #16161f;
+  --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
+  --accent: #7c5cfc; --accent2: #c084fc; --gold: #f59e0b;
+  --green: #10b981; --red: #ef4444; --text: #f0f0f8; --text2: #9090b0;
+  --font: 'Syne', sans-serif; --body: 'DM Sans', sans-serif; --r: 14px; --r2: 20px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--body); min-height: 100vh; overflow-x: hidden; }
+body::before { content:''; position:fixed; inset:0; pointer-events:none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); opacity: 0.4; }
+nav { position: sticky; top:0; z-index:100; background: rgba(10,10,15,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); display: flex; align-items:center; justify-content:space-between; padding: 0 2rem; height: 60px; }
+.nav-logo { font-family: var(--font); font-weight:800; font-size:18px; }
+.nav-logo span { color: var(--accent2); }
+.nav-tabs { display:flex; gap:4px; }
+.nav-tab { padding: 6px 14px; border-radius: 8px; border:none; background:transparent; color: var(--text2); font-size:13px; cursor:pointer; }
+.nav-tab.active { background: var(--bg3); color: var(--text); }
+main { max-width:1100px; margin:0 auto; padding:2rem 1.5rem; }
+.page { display:none; }
+.page.active { display:block; }
+.hero { text-align:center; padding: 4rem 0; }
+.hero h1 { font-family:var(--font); font-size:clamp(2.5rem,6vw,4.5rem); font-weight:800; line-height:1; margin-bottom:1rem; }
+.hero h1 em { font-style:normal; color:var(--accent2); }
+.join-box { display:inline-flex; gap:10px; background: var(--card); border:1px solid var(--border2); border-radius:var(--r2); padding: 8px 8px 8px 20px; }
+.join-box input { background:none; border:none; outline:none; color:var(--text); width:200px; }
+.btn-primary { background: var(--accent); color:#fff; border:none; border-radius:12px; padding: 10px 22px; font-weight:600; cursor:pointer; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:var(--r2); padding:1.5rem; margin-bottom:1rem; }
+.grid-3 { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1rem; margin-bottom:1rem; }
+.stat-mini { background:var(--bg2); border:1px solid var(--border); border-radius:var(--r); padding:1rem; text-align:center; }
+.stat-mini-num { font-family:var(--font); font-weight:800; font-size:28px; }
+.lb-row { display:flex; align-items:center; gap:12px; padding:12px; border-radius:var(--r); background:var(--bg2); margin-bottom:8px; }
+.quiz-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.8); display:none; align-items:center; justify-content:center; z-index:200; }
+.quiz-overlay.open { display:flex; }
+.quiz-box { background:var(--card); padding:2rem; border-radius:var(--r2); max-width:500px; width:90%; }
+</style>
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html lang="fr"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;title&gt;La Course · Plateforme de formation&lt;/title&gt;</span></p>
-<p class="p1"><span class="s1">&lt;link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;style&gt;</span></p>
-<p class="p1"><span class="s1">:root {</span></p>
-<p class="p1"><span class="s1">  --bg: #0a0a0f;</span></p>
-<p class="p1"><span class="s1">  --bg2: #12121a;</span></p>
-<p class="p1"><span class="s1">  --bg3: #1a1a26;</span></p>
-<p class="p1"><span class="s1">  --card: #16161f;</span></p>
-<p class="p1"><span class="s1">  --border: rgba(255,255,255,0.07);</span></p>
-<p class="p1"><span class="s1">  --border2: rgba(255,255,255,0.12);</span></p>
-<p class="p1"><span class="s1">  --accent: #7c5cfc;</span></p>
-<p class="p1"><span class="s1">  --accent2: #c084fc;</span></p>
-<p class="p1"><span class="s1">  --gold: #f59e0b;</span></p>
-<p class="p1"><span class="s1">  --green: #10b981;</span></p>
-<p class="p1"><span class="s1">  --red: #ef4444;</span></p>
-<p class="p1"><span class="s1">  --blue: #3b82f6;</span></p>
-<p class="p1"><span class="s1">  --text: #f0f0f8;</span></p>
-<p class="p1"><span class="s1">  --text2: #9090b0;</span></p>
-<p class="p1"><span class="s1">  --text3: #5a5a7a;</span></p>
-<p class="p1"><span class="s1">  --font: 'Syne', sans-serif;</span></p>
-<p class="p1"><span class="s1">  --body: 'DM Sans', sans-serif;</span></p>
-<p class="p1"><span class="s1">  --r: 14px;</span></p>
-<p class="p1"><span class="s1">  --r2: 20px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">* { margin:0; padding:0; box-sizing:border-box; }</span></p>
-<p class="p1"><span class="s1">html { scroll-behavior: smooth; }</span></p>
-<p class="p1"><span class="s1">body { background: var(--bg); color: var(--text); font-family: var(--body); min-height: 100vh; overflow-x: hidden; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* NOISE TEXTURE */</span></p>
-<p class="p1"><span class="s1">body::before {</span></p>
-<p class="p1"><span class="s1">  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;</span></p>
-<p class="p1"><span class="s1">  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");</span></p>
-<p class="p1"><span class="s1">  opacity: 0.4;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* GLOW BG */</span></p>
-<p class="p1"><span class="s1">.glow-bg {</span></p>
-<p class="p1"><span class="s1">  position:fixed; top:-200px; left:50%; transform:translateX(-50%);</span></p>
-<p class="p1"><span class="s1">  width:800px; height:600px; pointer-events:none; z-index:0;</span></p>
-<p class="p1"><span class="s1">  background: radial-gradient(ellipse at center, rgba(124,92,252,0.12) 0%, transparent 70%);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* NAV */</span></p>
-<p class="p1"><span class="s1">nav {</span></p>
-<p class="p1"><span class="s1">  position: sticky; top:0; z-index:100;</span></p>
-<p class="p1"><span class="s1">  background: rgba(10,10,15,0.85); backdrop-filter: blur(20px);</span></p>
-<p class="p1"><span class="s1">  border-bottom: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1">  display: flex; align-items:center; justify-content:space-between;</span></p>
-<p class="p1"><span class="s1">  padding: 0 2rem; height: 60px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.nav-logo { font-family: var(--font); font-weight:800; font-size:18px; letter-spacing:-0.5px; }</span></p>
-<p class="p1"><span class="s1">.nav-logo span { color: var(--accent2); }</span></p>
-<p class="p1"><span class="s1">.nav-tabs { display:flex; gap:4px; }</span></p>
-<p class="p1"><span class="s1">.nav-tab {</span></p>
-<p class="p1"><span class="s1">  padding: 6px 14px; border-radius: 8px; border:none; background:transparent;</span></p>
-<p class="p1"><span class="s1">  color: var(--text2); font-family: var(--body); font-size:13px; font-weight:500;</span></p>
-<p class="p1"><span class="s1">  cursor:pointer; transition: all .2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.nav-tab:hover { background: var(--bg3); color: var(--text); }</span></p>
-<p class="p1"><span class="s1">.nav-tab.active { background: var(--bg3); color: var(--text); border: 1px solid var(--border2); }</span></p>
-<p class="p1"><span class="s1">.nav-user { font-size:13px; color: var(--text2); display:flex; align-items:center; gap:8px; }</span></p>
-<p class="p1"><span class="s1">.user-dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow: 0 0 8px var(--green); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* MAIN */</span></p>
-<p class="p1"><span class="s1">main { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:2rem 1.5rem; }</span></p>
-<p class="p1"><span class="s1">.page { display:none; }</span></p>
-<p class="p1"><span class="s1">.page.active { display:block; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* HERO / LOGIN */</span></p>
-<p class="p1"><span class="s1">.hero { text-align:center; padding: 4rem 0 3rem; }</span></p>
-<p class="p1"><span class="s1">.hero-tag {</span></p>
-<p class="p1"><span class="s1">  display:inline-block; padding:5px 14px; border-radius:99px;</span></p>
-<p class="p1"><span class="s1">  background: rgba(124,92,252,0.15); border:1px solid rgba(124,92,252,0.3);</span></p>
-<p class="p1"><span class="s1">  font-size:12px; font-weight:500; color:var(--accent2); letter-spacing:1px;</span></p>
-<p class="p1"><span class="s1">  text-transform:uppercase; margin-bottom:1.5rem;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.hero h1 {</span></p>
-<p class="p1"><span class="s1">  font-family:var(--font); font-size:clamp(2.5rem,6vw,4.5rem); font-weight:800;</span></p>
-<p class="p1"><span class="s1">  line-height:1.05; letter-spacing:-2px; margin-bottom:1rem;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.hero h1 em { font-style:normal; color:var(--accent2); }</span></p>
-<p class="p1"><span class="s1">.hero p { font-size:16px; color:var(--text2); max-width:500px; margin:0 auto 2.5rem; line-height:1.7; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.join-box {</span></p>
-<p class="p1"><span class="s1">  display:inline-flex; gap:10px; align-items:center;</span></p>
-<p class="p1"><span class="s1">  background: var(--card); border:1px solid var(--border2); border-radius:var(--r2);</span></p>
-<p class="p1"><span class="s1">  padding: 8px 8px 8px 20px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.join-box input {</span></p>
-<p class="p1"><span class="s1">  background:none; border:none; outline:none; color:var(--text);</span></p>
-<p class="p1"><span class="s1">  font-family:var(--body); font-size:15px; width:200px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.join-box input::placeholder { color:var(--text3); }</span></p>
-<p class="p1"><span class="s1">.btn-primary {</span></p>
-<p class="p1"><span class="s1">  background: var(--accent); color:#fff; border:none; border-radius:12px;</span></p>
-<p class="p1"><span class="s1">  padding: 10px 22px; font-family:var(--font); font-weight:600; font-size:14px;</span></p>
-<p class="p1"><span class="s1">  cursor:pointer; transition: all .2s; white-space:nowrap;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.btn-primary:hover { background: var(--accent2); transform:translateY(-1px); }</span></p>
-<p class="p1"><span class="s1">.btn-primary:active { transform:translateY(0); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.active-pills { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:1.5rem; }</span></p>
-<p class="p1"><span class="s1">.pill {</span></p>
-<p class="p1"><span class="s1">  display:flex; align-items:center; gap:6px; padding:5px 12px 5px 6px;</span></p>
-<p class="p1"><span class="s1">  background:var(--bg3); border:1px solid var(--border); border-radius:99px;</span></p>
-<p class="p1"><span class="s1">  font-size:12px; color:var(--text2); cursor:pointer; transition:all .2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.pill:hover { border-color:var(--accent); color:var(--text); }</span></p>
-<p class="p1"><span class="s1">.pill-av {</span></p>
-<p class="p1"><span class="s1">  width:22px;height:22px;border-radius:50%;display:flex;align-items:center;</span></p>
-<p class="p1"><span class="s1">  justify-content:center;font-size:10px;font-weight:700;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.pill-pct { color:var(--accent2); font-weight:600; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* CARDS */</span></p>
-<p class="p1"><span class="s1">.card {</span></p>
-<p class="p1"><span class="s1">  background:var(--card); border:1px solid var(--border); border-radius:var(--r2);</span></p>
-<p class="p1"><span class="s1">  padding:1.5rem;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.card-sm { padding:1rem 1.25rem; border-radius:var(--r); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* GRID */</span></p>
-<p class="p1"><span class="s1">.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }</span></p>
-<p class="p1"><span class="s1">.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }</span></p>
-<p class="p1"><span class="s1">.grid-auto { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* SECTION HEADER */</span></p>
-<p class="p1"><span class="s1">.sec-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; }</span></p>
-<p class="p1"><span class="s1">.sec-title { font-family:var(--font); font-size:20px; font-weight:700; letter-spacing:-0.5px; }</span></p>
-<p class="p1"><span class="s1">.sec-badge {</span></p>
-<p class="p1"><span class="s1">  font-size:11px; font-weight:600; padding:3px 10px; border-radius:99px;</span></p>
-<p class="p1"><span class="s1">  background:rgba(124,92,252,0.15); color:var(--accent2); border:1px solid rgba(124,92,252,0.25);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* LEADERBOARD */</span></p>
-<p class="p1"><span class="s1">.lb-row {</span></p>
-<p class="p1"><span class="s1">  display:flex; align-items:center; gap:12px; padding:12px 16px;</span></p>
-<p class="p1"><span class="s1">  border-radius:var(--r); border:1px solid var(--border);</span></p>
-<p class="p1"><span class="s1">  margin-bottom:8px; background:var(--bg2);</span></p>
-<p class="p1"><span class="s1">  cursor:pointer; transition:all .2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.lb-row:hover { border-color:var(--border2); background:var(--bg3); transform:translateX(3px); }</span></p>
-<p class="p1"><span class="s1">.lb-row.top1 { border-color:rgba(245,158,11,0.4); background:rgba(245,158,11,0.05); }</span></p>
-<p class="p1"><span class="s1">.lb-rank { font-family:var(--font); font-weight:800; font-size:18px; width:30px; text-align:center; }</span></p>
-<p class="p1"><span class="s1">.lb-rank.g { color:var(--gold); }</span></p>
-<p class="p1"><span class="s1">.lb-rank.s { color:#aaa; }</span></p>
-<p class="p1"><span class="s1">.lb-rank.b { color:#cd7f32; }</span></p>
-<p class="p1"><span class="s1">.lb-avatar {</span></p>
-<p class="p1"><span class="s1">  width:38px;height:38px;border-radius:50%;display:flex;align-items:center;</span></p>
-<p class="p1"><span class="s1">  justify-content:center;font-family:var(--font);font-weight:700;font-size:14px;flex-shrink:0;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.lb-info { flex:1; }</span></p>
-<p class="p1"><span class="s1">.lb-name { font-family:var(--font); font-weight:600; font-size:14px; }</span></p>
-<p class="p1"><span class="s1">.lb-sub { font-size:11px; color:var(--text2); margin-top:2px; }</span></p>
-<p class="p1"><span class="s1">.lb-right { text-align:right; }</span></p>
-<p class="p1"><span class="s1">.lb-pts { font-family:var(--font); font-weight:700; font-size:18px; color:var(--accent2); }</span></p>
-<p class="p1"><span class="s1">.lb-pts-lbl { font-size:11px; color:var(--text3); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* PROGRESS BAR */</span></p>
-<p class="p1"><span class="s1">.pbar-wrap { flex:2; }</span></p>
-<p class="p1"><span class="s1">.pbar-track {</span></p>
-<p class="p1"><span class="s1">  height:6px; background:rgba(255,255,255,0.06); border-radius:99px; overflow:hidden; margin-bottom:4px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.pbar-fill { height:100%; border-radius:99px; transition:width .8s cubic-bezier(.16,1,.3,1); }</span></p>
-<p class="p1"><span class="s1">.pbar-label { font-size:11px; color:var(--text2); display:flex; justify-content:space-between; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* STREAK */</span></p>
-<p class="p1"><span class="s1">.streak-badge {</span></p>
-<p class="p1"><span class="s1">  display:inline-flex; align-items:center; gap:5px; padding:4px 10px;</span></p>
-<p class="p1"><span class="s1">  background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.25);</span></p>
-<p class="p1"><span class="s1">  border-radius:99px; font-size:12px; font-weight:600; color:var(--gold);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* FORMATIONS */</span></p>
-<p class="p1"><span class="s1">.formation-card {</span></p>
-<p class="p1"><span class="s1">  background:var(--bg2); border:1px solid var(--border); border-radius:var(--r2);</span></p>
-<p class="p1"><span class="s1">  padding:1.25rem; transition:all .2s; position:relative; overflow:hidden;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.formation-card::before {</span></p>
-<p class="p1"><span class="s1">  content:''; position:absolute; top:0; left:0; right:0; height:2px;</span></p>
-<p class="p1"><span class="s1">  background:linear-gradient(90deg,var(--accent),var(--accent2));</span></p>
-<p class="p1"><span class="s1">  opacity:0; transition:opacity .2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.formation-card:hover { border-color:var(--border2); transform:translateY(-2px); }</span></p>
-<p class="p1"><span class="s1">.formation-card:hover::before { opacity:1; }</span></p>
-<p class="p1"><span class="s1">.fc-header { display:flex; align-items:flex-start; gap:12px; margin-bottom:1rem; }</span></p>
-<p class="p1"><span class="s1">.fc-icon {</span></p>
-<p class="p1"><span class="s1">  width:42px;height:42px;border-radius:10px;display:flex;align-items:center;</span></p>
-<p class="p1"><span class="s1">  justify-content:center;font-size:20px;background:var(--bg3);flex-shrink:0;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.fc-title { font-family:var(--font); font-weight:700; font-size:15px; line-height:1.3; }</span></p>
-<p class="p1"><span class="s1">.fc-meta { font-size:12px; color:var(--text2); margin-top:3px; }</span></p>
-<p class="p1"><span class="s1">.fc-completions { display:flex; align-items:center; gap:6px; margin-top:10px; }</span></p>
-<p class="p1"><span class="s1">.fc-avatars { display:flex; }</span></p>
-<p class="p1"><span class="s1">.fc-av {</span></p>
-<p class="p1"><span class="s1">  width:24px;height:24px;border-radius:50%;border:2px solid var(--bg2);</span></p>
-<p class="p1"><span class="s1">  display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;</span></p>
-<p class="p1"><span class="s1">  margin-left:-6px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.fc-av:first-child { margin-left:0; }</span></p>
-<p class="p1"><span class="s1">.fc-pct-bar { flex:1; }</span></p>
-<p class="p1"><span class="s1">.btn-link {</span></p>
-<p class="p1"><span class="s1">  display:inline-flex;align-items:center;gap:6px;padding:8px 16px;</span></p>
-<p class="p1"><span class="s1">  background:rgba(124,92,252,0.12);border:1px solid rgba(124,92,252,0.25);</span></p>
-<p class="p1"><span class="s1">  border-radius:10px;color:var(--accent2);font-size:13px;font-weight:500;</span></p>
-<p class="p1"><span class="s1">  text-decoration:none;transition:all .2s;cursor:pointer;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.btn-link:hover { background:rgba(124,92,252,0.2); }</span></p>
-<p class="p1"><span class="s1">.btn-done {</span></p>
-<p class="p1"><span class="s1">  display:inline-flex;align-items:center;gap:6px;padding:8px 16px;</span></p>
-<p class="p1"><span class="s1">  background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);</span></p>
-<p class="p1"><span class="s1">  border-radius:10px;color:var(--green);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.btn-done:hover { background:rgba(16,185,129,0.2); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* QUIZ */</span></p>
-<p class="p1"><span class="s1">.quiz-overlay {</span></p>
-<p class="p1"><span class="s1">  position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);</span></p>
-<p class="p1"><span class="s1">  z-index:200;display:none;align-items:center;justify-content:center;padding:1rem;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.quiz-overlay.open { display:flex; }</span></p>
-<p class="p1"><span class="s1">.quiz-box {</span></p>
-<p class="p1"><span class="s1">  background:var(--card);border:1px solid var(--border2);border-radius:var(--r2);</span></p>
-<p class="p1"><span class="s1">  padding:2rem;max-width:600px;width:100%;max-height:80vh;overflow-y:auto;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.quiz-title { font-family:var(--font);font-weight:800;font-size:22px;margin-bottom:0.5rem; }</span></p>
-<p class="p1"><span class="s1">.quiz-sub { font-size:14px;color:var(--text2);margin-bottom:1.5rem; }</span></p>
-<p class="p1"><span class="s1">.q-item { margin-bottom:1.5rem; }</span></p>
-<p class="p1"><span class="s1">.q-text { font-weight:500;margin-bottom:0.75rem; }</span></p>
-<p class="p1"><span class="s1">.q-opts { display:flex;flex-direction:column;gap:8px; }</span></p>
-<p class="p1"><span class="s1">.q-opt {</span></p>
-<p class="p1"><span class="s1">  padding:10px 14px;border-radius:10px;border:1px solid var(--border);</span></p>
-<p class="p1"><span class="s1">  cursor:pointer;transition:all .15s;font-size:14px;background:var(--bg2);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.q-opt:hover { border-color:var(--accent);background:rgba(124,92,252,0.08); }</span></p>
-<p class="p1"><span class="s1">.q-opt.selected { border-color:var(--accent);background:rgba(124,92,252,0.15);color:var(--accent2); }</span></p>
-<p class="p1"><span class="s1">.q-opt.correct { border-color:var(--green);background:rgba(16,185,129,0.12);color:var(--green); }</span></p>
-<p class="p1"><span class="s1">.q-opt.wrong { border-color:var(--red);background:rgba(239,68,68,0.12);color:var(--red); }</span></p>
-<p class="p1"><span class="s1">.quiz-result {</span></p>
-<p class="p1"><span class="s1">  text-align:center;padding:1.5rem;</span></p>
-<p class="p1"><span class="s1">  background:var(--bg2);border-radius:var(--r);margin-top:1rem;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.quiz-score { font-family:var(--font);font-size:48px;font-weight:800; }</span></p>
-<p class="p1"><span class="s1">.quiz-score.good { color:var(--green); }</span></p>
-<p class="p1"><span class="s1">.quiz-score.med { color:var(--gold); }</span></p>
-<p class="p1"><span class="s1">.quiz-score.bad { color:var(--red); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* PROFILE */</span></p>
-<p class="p1"><span class="s1">.profile-hero {</span></p>
-<p class="p1"><span class="s1">  display:flex;align-items:center;gap:1.5rem;padding:2rem;</span></p>
-<p class="p1"><span class="s1">  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);</span></p>
-<p class="p1"><span class="s1">  margin-bottom:1rem;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.profile-big-av {</span></p>
-<p class="p1"><span class="s1">  width:72px;height:72px;border-radius:50%;display:flex;align-items:center;</span></p>
-<p class="p1"><span class="s1">  justify-content:center;font-family:var(--font);font-weight:800;font-size:28px;flex-shrink:0;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.profile-name { font-family:var(--font);font-weight:800;font-size:28px;letter-spacing:-1px; }</span></p>
-<p class="p1"><span class="s1">.profile-rank { font-size:14px;color:var(--text2); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* STATS MINI */</span></p>
-<p class="p1"><span class="s1">.stat-mini {</span></p>
-<p class="p1"><span class="s1">  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);</span></p>
-<p class="p1"><span class="s1">  padding:1rem;text-align:center;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.stat-mini-num { font-family:var(--font);font-weight:800;font-size:28px; }</span></p>
-<p class="p1"><span class="s1">.stat-mini-lbl { font-size:11px;color:var(--text2);margin-top:3px;text-transform:uppercase;letter-spacing:0.5px; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* CHART */</span></p>
-<p class="p1"><span class="s1">.chart-wrap { position:relative;height:180px; }</span></p>
-<p class="p1"><span class="s1">canvas { width:100%!important; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* BADGES */</span></p>
-<p class="p1"><span class="s1">.badges-grid { display:flex;flex-wrap:wrap;gap:8px; }</span></p>
-<p class="p1"><span class="s1">.badge-item {</span></p>
-<p class="p1"><span class="s1">  display:flex;align-items:center;gap:8px;padding:8px 14px;</span></p>
-<p class="p1"><span class="s1">  border-radius:99px;border:1px solid var(--border);background:var(--bg2);</span></p>
-<p class="p1"><span class="s1">  font-size:12px;font-weight:500;transition:all .2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.badge-item.unlocked { border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.08);color:var(--gold); }</span></p>
-<p class="p1"><span class="s1">.badge-item.locked { opacity:0.4; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* STREAK HEATMAP */</span></p>
-<p class="p1"><span class="s1">.heatmap { display:grid;grid-template-columns:repeat(30,1fr);gap:3px;margin-top:8px; }</span></p>
-<p class="p1"><span class="s1">.hm-cell {</span></p>
-<p class="p1"><span class="s1">  aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,0.05);transition:all .2s;cursor:default;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.hm-cell.day1 { background:rgba(124,92,252,0.25); }</span></p>
-<p class="p1"><span class="s1">.hm-cell.day2 { background:rgba(124,92,252,0.45); }</span></p>
-<p class="p1"><span class="s1">.hm-cell.day3 { background:rgba(124,92,252,0.65); }</span></p>
-<p class="p1"><span class="s1">.hm-cell.day4 { background:rgba(192,132,252,0.85); }</span></p>
-<p class="p1"><span class="s1">.hm-cell:hover { transform:scale(1.3); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* ASSIDUITÉ */</span></p>
-<p class="p1"><span class="s1">.assid-row { display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border); }</span></p>
-<p class="p1"><span class="s1">.assid-row:last-child { border-bottom:none; }</span></p>
-<p class="p1"><span class="s1">.assid-stars { display:flex;gap:2px; }</span></p>
-<p class="p1"><span class="s1">.star { font-size:12px; }</span></p>
-<p class="p1"><span class="s1">.star.on { color:var(--gold); }</span></p>
-<p class="p1"><span class="s1">.star.off { color:var(--border2); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* TODAY BANNER */</span></p>
-<p class="p1"><span class="s1">.today-banner {</span></p>
-<p class="p1"><span class="s1">  background:linear-gradient(135deg,rgba(124,92,252,0.15),rgba(192,132,252,0.1));</span></p>
-<p class="p1"><span class="s1">  border:1px solid rgba(124,92,252,0.3);border-radius:var(--r2);</span></p>
-<p class="p1"><span class="s1">  padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;</span></p>
-<p class="p1"><span class="s1">  margin-bottom:1rem;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.today-txt h3 { font-family:var(--font);font-weight:700;font-size:16px; }</span></p>
-<p class="p1"><span class="s1">.today-txt p { font-size:13px;color:var(--text2);margin-top:3px; }</span></p>
-<p class="p1"><span class="s1">.btn-checkin {</span></p>
-<p class="p1"><span class="s1">  background:var(--accent);color:#fff;border:none;border-radius:12px;</span></p>
-<p class="p1"><span class="s1">  padding:10px 20px;font-family:var(--font);font-weight:600;font-size:14px;</span></p>
-<p class="p1"><span class="s1">  cursor:pointer;transition:all .2s;white-space:nowrap;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.btn-checkin:hover { background:var(--accent2);transform:translateY(-1px); }</span></p>
-<p class="p1"><span class="s1">.btn-checkin:disabled { opacity:0.5;cursor:default;transform:none; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* TOAST */</span></p>
-<p class="p1"><span class="s1">.toast {</span></p>
-<p class="p1"><span class="s1">  position:fixed;bottom:2rem;right:2rem;z-index:300;</span></p>
-<p class="p1"><span class="s1">  background:var(--card);border:1px solid var(--border2);border-radius:var(--r);</span></p>
-<p class="p1"><span class="s1">  padding:14px 18px;font-size:14px;transform:translateY(100px);opacity:0;</span></p>
-<p class="p1"><span class="s1">  transition:all .3s cubic-bezier(.16,1,.3,1);max-width:320px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.toast.show { transform:translateY(0);opacity:1; }</span></p>
-<p class="p1"><span class="s1">.toast-icon { font-size:18px;margin-right:8px; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* ADMIN CONFIG NOTE */</span></p>
-<p class="p1"><span class="s1">.config-note {</span></p>
-<p class="p1"><span class="s1">  background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);</span></p>
-<p class="p1"><span class="s1">  border-radius:var(--r);padding:1rem 1.25rem;font-size:13px;color:#93c5fd;</span></p>
-<p class="p1"><span class="s1">  margin-bottom:1rem;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.config-note code { background:rgba(255,255,255,0.1);padding:1px 6px;border-radius:4px;font-family:monospace; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* SPINNER */</span></p>
-<p class="p1"><span class="s1">.spin { animation:spin 1s linear infinite;display:inline-block; }</span></p>
-<p class="p1"><span class="s1">@keyframes spin { to { transform:rotate(360deg); } }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* ANIM */</span></p>
-<p class="p1"><span class="s1">@keyframes fadeUp { from { opacity:0;transform:translateY(20px); } to { opacity:1;transform:translateY(0); } }</span></p>
-<p class="p1"><span class="s1">.fadeUp { animation:fadeUp .4s ease both; }</span></p>
-<p class="p1"><span class="s1">.d1 { animation-delay:.05s; }</span></p>
-<p class="p1"><span class="s1">.d2 { animation-delay:.1s; }</span></p>
-<p class="p1"><span class="s1">.d3 { animation-delay:.15s; }</span></p>
-<p class="p1"><span class="s1">.d4 { animation-delay:.2s; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">/* RESPONSIVE */</span></p>
-<p class="p1"><span class="s1">@media(max-width:700px) {</span></p>
-<p class="p1"><span class="s1">  .grid-2,.grid-3 { grid-template-columns:1fr; }</span></p>
-<p class="p1"><span class="s1">  .profile-hero { flex-direction:column;text-align:center; }</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;div class="glow-bg"&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;!-- NAV --&gt;</span></p>
-<p class="p1"><span class="s1">&lt;nav&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div class="nav-logo"&gt;LA &lt;span&gt;COURSE&lt;/span&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div class="nav-tabs"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;button class="nav-tab active" onclick="goTo('accueil')"&gt;Accueil&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;button class="nav-tab" onclick="goTo('classement')"&gt;Classement&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;button class="nav-tab" onclick="goTo('formations')"&gt;Formations&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;button class="nav-tab" onclick="goTo('profil')"&gt;Mon profil&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div class="nav-user" id="nav-user-info"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;span id="nav-name" style="display:none"&gt;&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/nav&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;main&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;!-- ACCUEIL --&gt;</span></p>
-<p class="p1"><span class="s1">&lt;div class="page active" id="p-accueil"&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div id="login-section"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="hero fadeUp"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="hero-tag"&gt;🏁 Plateforme de formation&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;h1&gt;Entre dans&lt;br&gt;&lt;em&gt;la course&lt;/em&gt;&lt;/h1&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;p&gt;Progresse sur les formations, accumule des points, débloques des badges, et reste dans le rythme avec ton streak quotidien.&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="join-box"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;input type="text" id="join-input" placeholder="Ton prénom..." maxlength="20" onkeydown="if(event.key==='Enter')joinRace()"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;button class="btn-primary" onclick="joinRace()"&gt;Rejoindre →&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div id="active-pills" class="active-pills fadeUp d2"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">  &lt;div id="dashboard-section" style="display:none"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;!-- Today banner --&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="today-banner fadeUp"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="today-txt"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;h3 id="today-greeting"&gt;Bonjour !&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;p id="today-sub"&gt;Check-in pour garder ton streak 🔥&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;button class="btn-checkin" id="checkin-btn" onclick="doCheckin()"&gt;✓ Je suis là aujourd'hui&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;!-- Stats --&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="grid-3 fadeUp d1" style="margin-bottom:1rem;"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="stat-mini"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="stat-mini-num" id="dash-pts" style="color:var(--accent2)"&gt;0&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="stat-mini-lbl"&gt;Points&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="stat-mini"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="stat-mini-num" id="dash-streak" style="color:var(--gold)"&gt;0🔥&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="stat-mini-lbl"&gt;Streak actuel&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="stat-mini"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="stat-mini-num" id="dash-modules" style="color:var(--green)"&gt;0%&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="stat-mini-lbl"&gt;Formations&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;!-- Charts row --&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="grid-2 fadeUp d2" style="margin-bottom:1rem;"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="sec-header"&gt;&lt;span class="sec-title" style="font-size:15px;"&gt;Progression&lt;/span&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="chart-wrap"&gt;&lt;canvas id="chart-radar"&gt;&lt;/canvas&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="sec-header"&gt;&lt;span class="sec-title" style="font-size:15px;"&gt;Points dans le temps&lt;/span&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="chart-wrap"&gt;&lt;canvas id="chart-line"&gt;&lt;/canvas&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;!-- Streak heatmap --&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="card fadeUp d3" style="margin-bottom:1rem;"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="sec-header"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;span class="sec-title" style="font-size:15px;"&gt;Assiduité — 30 derniers jours&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;span id="streak-badge-dash" class="streak-badge"&gt;🔥 0 jours&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="heatmap" id="heatmap-dash"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;!-- Badges --&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="card fadeUp d4"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="sec-header"&gt;&lt;span class="sec-title" style="font-size:15px;"&gt;Badges&lt;/span&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="badges-grid" id="badges-dash"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;!-- CLASSEMENT --&gt;</span></p>
-<p class="p1"><span class="s1">&lt;div class="page" id="p-classement"&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div class="sec-header fadeUp"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;span class="sec-title"&gt;Classement général&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;span class="sec-badge" id="lb-count"&gt;— coureurs&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div id="leaderboard-list" class="fadeUp"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;!-- FORMATIONS --&gt;</span></p>
-<p class="p1"><span class="s1">&lt;div class="page" id="p-formations"&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div class="config-note"&gt;</span></p>
-<p class="p1"><span class="s1">    🔧 &lt;strong&gt;Config :&lt;/strong&gt; Modifie le tableau &lt;code&gt;FORMATIONS&lt;/code&gt; dans le JS pour ajouter tes vrais liens.</span></p>
-<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div id="formations-list" class="grid-auto fadeUp"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;!-- PROFIL --&gt;</span></p>
-<p class="p1"><span class="s1">&lt;div class="page" id="p-profil"&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div id="profil-content" class="fadeUp"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;/main&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;!-- QUIZ OVERLAY --&gt;</span></p>
-<p class="p1"><span class="s1">&lt;div class="quiz-overlay" id="quiz-overlay"&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div class="quiz-box"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="quiz-title" id="quiz-title"&gt;Quiz&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="quiz-sub" id="quiz-sub"&gt;Réponds aux questions pour valider la formation.&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div id="quiz-questions"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div id="quiz-result" style="display:none" class="quiz-result"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="quiz-score" id="quiz-score-num"&gt;85%&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div id="quiz-score-msg" style="margin:8px 0;font-size:15px;"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div id="quiz-pts-earned" style="font-size:13px;color:var(--text2);margin-bottom:1rem;"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;button class="btn-primary" onclick="closeQuiz()"&gt;Fermer&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div id="quiz-actions" style="display:flex;gap:10px;margin-top:1.5rem;justify-content:flex-end;"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;button class="btn-link" onclick="closeQuiz()"&gt;Annuler&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;button class="btn-primary" id="quiz-submit-btn" onclick="submitQuiz()"&gt;Valider →&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;!-- TOAST --&gt;</span></p>
-<p class="p1"><span class="s1">&lt;div class="toast" id="toast"&gt;&lt;span class="toast-icon" id="toast-icon"&gt;✓&lt;/span&gt;&lt;span id="toast-msg"&gt;&lt;/span&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;!-- CHART.JS --&gt;</span></p>
-<p class="p1"><span class="s1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"&gt;&lt;/script&gt;</span></p>
-<p class="p1"><span class="s1">&lt;script&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// ⚙️ CONFIGURATION — À MODIFIER</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// 🔗 Remplace cette URL par ton Google Apps Script déployé</span></p>
-<p class="p1"><span class="s1">const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8XrH8ia3YRwDUeTnpGeU-KfDeCxt3MuDc_lisit3D/dev';</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// 📚 Tes formations — ajoute/modifie ici</span></p>
-<p class="p1"><span class="s1">const FORMATIONS = [</span></p>
-<p class="p1"><span class="s1">  {</span></p>
-<p class="p1"><span class="s1">    id: 'f1',</span></p>
-<p class="p1"><span class="s1">    icon: '📐',</span></p>
-<p class="p1"><span class="s1">    title: 'Introduction aux bases',</span></p>
-<p class="p1"><span class="s1">    desc: 'Les fondamentaux pour bien démarrer',</span></p>
-<p class="p1"><span class="s1">    duree: '45 min',</span></p>
-<p class="p1"><span class="s1">    pts: 10,</span></p>
-<p class="p1"><span class="s1">    url: 'https://example.com/formation1',</span></p>
-<p class="p1"><span class="s1">    quiz: [</span></p>
-<p class="p1"><span class="s1">      { q: "Qu'est-ce qui est le plus important dans ce module ?", opts: ["La pratique régulière","Mémoriser tout","Aller vite","Rien"], ans: 0 },</span></p>
-<p class="p1"><span class="s1">      { q: "Combien de fois faut-il réviser pour bien retenir ?", opts: ["Une seule fois","Jamais","Plusieurs fois espacées","Le jour du contrôle"], ans: 2 }</span></p>
-<p class="p1"><span class="s1">    ]</span></p>
-<p class="p1"><span class="s1">  },</span></p>
-<p class="p1"><span class="s1">  {</span></p>
-<p class="p1"><span class="s1">    id: 'f2',</span></p>
-<p class="p1"><span class="s1">    icon: '🧠',</span></p>
-<p class="p1"><span class="s1">    title: 'Techniques avancées',</span></p>
-<p class="p1"><span class="s1">    desc: 'Approfondissement des concepts clés',</span></p>
-<p class="p1"><span class="s1">    duree: '1h20',</span></p>
-<p class="p1"><span class="s1">    pts: 15,</span></p>
-<p class="p1"><span class="s1">    url: 'https://example.com/formation2',</span></p>
-<p class="p1"><span class="s1">    quiz: [</span></p>
-<p class="p1"><span class="s1">      { q: "Quelle méthode est la plus efficace pour apprendre ?", opts: ["Relire ses notes","Tester ses connaissances","Regarder des vidéos","Faire des résumés"], ans: 1 },</span></p>
-<p class="p1"><span class="s1">      { q: "Le spaced repetition consiste à :", opts: ["Réviser beaucoup la veille","Espacer les révisions dans le temps","Réviser une seule fois","Apprendre avec un ami"], ans: 1 }</span></p>
-<p class="p1"><span class="s1">    ]</span></p>
-<p class="p1"><span class="s1">  },</span></p>
-<p class="p1"><span class="s1">  {</span></p>
-<p class="p1"><span class="s1">    id: 'f3',</span></p>
-<p class="p1"><span class="s1">    icon: '🎯',</span></p>
-<p class="p1"><span class="s1">    title: 'Mise en pratique',</span></p>
-<p class="p1"><span class="s1">    desc: 'Exercices et cas concrets',</span></p>
-<p class="p1"><span class="s1">    duree: '1h',</span></p>
-<p class="p1"><span class="s1">    pts: 12,</span></p>
-<p class="p1"><span class="s1">    url: 'https://example.com/formation3',</span></p>
-<p class="p1"><span class="s1">    quiz: [</span></p>
-<p class="p1"><span class="s1">      { q: "La meilleure façon d'apprendre c'est :", opts: ["Lire","Pratiquer","Écouter","Observer"], ans: 1 }</span></p>
-<p class="p1"><span class="s1">    ]</span></p>
-<p class="p1"><span class="s1">  },</span></p>
-<p class="p1"><span class="s1">  {</span></p>
-<p class="p1"><span class="s1">    id: 'f4',</span></p>
-<p class="p1"><span class="s1">    icon: '🚀',</span></p>
-<p class="p1"><span class="s1">    title: 'Projet final',</span></p>
-<p class="p1"><span class="s1">    desc: 'Synthèse et application complète',</span></p>
-<p class="p1"><span class="s1">    duree: '2h',</span></p>
-<p class="p1"><span class="s1">    pts: 20,</span></p>
-<p class="p1"><span class="s1">    url: 'https://example.com/formation4',</span></p>
-<p class="p1"><span class="s1">    quiz: [</span></p>
-<p class="p1"><span class="s1">      { q: "Un bon projet final doit :", opts: ["Être parfait","Montrer ce qu'on a appris","Être le plus court possible","Copier un exemple"], ans: 1 },</span></p>
-<p class="p1"><span class="s1">      { q: "Après le projet, il faut :", opts: ["Tout oublier","Ne rien changer","Faire une rétrospective","Recommencer de zéro"], ans: 2 }</span></p>
-<p class="p1"><span class="s1">    ]</span></p>
-<p class="p1"><span class="s1">  },</span></p>
-<p class="p1"><span class="s1">];</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">const ALL_BADGES = [</span></p>
-<p class="p1"><span class="s1">  { id:'first', icon:'🚀', label:'Lanceur', desc:'1ère formation terminée' },</span></p>
-<p class="p1"><span class="s1">  { id:'streak7', icon:'🔥', label:'Flamme', desc:'7 jours de suite' },</span></p>
-<p class="p1"><span class="s1">  { id:'streak14', icon:'💥', label:'En feu', desc:'14 jours de suite' },</span></p>
-<p class="p1"><span class="s1">  { id:'perfect', icon:'💯', label:'Perfectionniste', desc:'100% à un quiz' },</span></p>
-<p class="p1"><span class="s1">  { id:'half', icon:'📚', label:'Mi-parcours', desc:'50% des formations' },</span></p>
-<p class="p1"><span class="s1">  { id:'done', icon:'👑', label:'Champion', desc:'100% des formations' },</span></p>
-<p class="p1"><span class="s1">  { id:'speedy', icon:'⚡', label:'Éclair', desc:'2 formations en 1 jour' },</span></p>
-<p class="p1"><span class="s1">];</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// STATE</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">let currentUser = null;</span></p>
-<p class="p1"><span class="s1">let allData = {}; // { nomEleve: { pts, streak, maxStreak, checkins:[], completions:{fId:{score,date}}, badges:[] } }</span></p>
-<p class="p1"><span class="s1">let currentQuizFormation = null;</span></p>
-<p class="p1"><span class="s1">let quizAnswers = {};</span></p>
-<p class="p1"><span class="s1">let chartRadar = null, chartLine = null;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// COLORS</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">const AV_COLORS = [</span></p>
-<p class="p1"><span class="s1">  {bg:'#2d1f6e',fg:'#c084fc'},{bg:'#0f3d2e',fg:'#34d399'},{bg:'#3d1515',fg:'#f87171'},</span></p>
-<p class="p1"><span class="s1">  {bg:'#2d2000',fg:'#fbbf24'},{bg:'#0f2d4a',fg:'#60a5fa'},{bg:'#2d0f2d',fg:'#e879f9'},</span></p>
-<p class="p1"><span class="s1">  {bg:'#1a2d0f',fg:'#86efac'},{bg:'#3d2800',fg:'#fb923c'},</span></p>
-<p class="p1"><span class="s1">];</span></p>
-<p class="p1"><span class="s1">function getColor(name) {</span></p>
-<p class="p1"><span class="s1">  let h=0; for(let c of name) h=(h*31+c.charCodeAt(0))%AV_COLORS.length;</span></p>
-<p class="p1"><span class="s1">  return AV_COLORS[h];</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">function avatar(name,size=38) {</span></p>
-<p class="p1"><span class="s1">  const c=getColor(name);</span></p>
-<p class="p1"><span class="s1">  return `&lt;div style="width:${size}px;height:${size}px;border-radius:50%;background:${c.bg};color:${c.fg};display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:700;font-size:${Math.round(size*0.35)}px;flex-shrink:0;"&gt;${name[0].toUpperCase()}&lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// UTILS</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function today() { return new Date().toISOString().split('T')[0]; }</span></p>
-<p class="p1"><span class="s1">function pct(r) { return FORMATIONS.length ? Math.round(Object.keys(r.completions||{}).length/FORMATIONS.length*100) : 0; }</span></p>
-<p class="p1"><span class="s1">function totalPts(r) { return r.pts || 0; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function showToast(msg, icon='✓') {</span></p>
-<p class="p1"><span class="s1">  const t=document.getElementById('toast');</span></p>
-<p class="p1"><span class="s1">  document.getElementById('toast-msg').textContent=msg;</span></p>
-<p class="p1"><span class="s1">  document.getElementById('toast-icon').textContent=icon;</span></p>
-<p class="p1"><span class="s1">  t.classList.add('show');</span></p>
-<p class="p1"><span class="s1">  setTimeout(()=&gt;t.classList.remove('show'),3000);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function goTo(page) {</span></p>
-<p class="p1"><span class="s1">  document.querySelectorAll('.page').forEach(p=&gt;p.classList.remove('active'));</span></p>
-<p class="p1"><span class="s1">  document.querySelectorAll('.nav-tab').forEach(t=&gt;t.classList.remove('active'));</span></p>
-<p class="p1"><span class="s1">  document.getElementById('p-'+page).classList.add('active');</span></p>
-<p class="p1"><span class="s1">  document.querySelectorAll('.nav-tab').forEach(t=&gt;{ if(t.textContent.toLowerCase().includes(page.slice(0,5).toLowerCase())) t.classList.add('active'); });</span></p>
-<p class="p1"><span class="s1">  if(page==='classement') renderLeaderboard();</span></p>
-<p class="p1"><span class="s1">  if(page==='formations') renderFormations();</span></p>
-<p class="p1"><span class="s1">  if(page==='profil') renderProfil();</span></p>
-<p class="p1"><span class="s1">  if(page==='accueil' &amp;&amp; currentUser) renderDashboard();</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// LOCAL STORAGE (fallback si pas de Google Sheets)</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function loadLocal() {</span></p>
-<p class="p1"><span class="s1">  try { return JSON.parse(localStorage.getItem('lacourse_data')||'{}'); } catch(e) { return {}; }</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">function saveLocal() {</span></p>
-<p class="p1"><span class="s1">  localStorage.setItem('lacourse_data', JSON.stringify(allData));</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">function loadCurrentUser() {</span></p>
-<p class="p1"><span class="s1">  return localStorage.getItem('lacourse_user')||null;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// GOOGLE SHEETS SYNC (optionnel)</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">async function syncToSheets(action, payload) {</span></p>
-<p class="p1"><span class="s1">  if(SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbz8XrH8ia3YRwDUeTnpGeU-KfDeCxt3MuDc_lisit3D/dev') return; // pas encore configuré</span></p>
-<p class="p1"><span class="s1">  try {</span></p>
-<p class="p1"><span class="s1">    await fetch(SCRIPT_URL, {</span></p>
-<p class="p1"><span class="s1">      method:'POST', mode:'no-cors',</span></p>
-<p class="p1"><span class="s1">      headers:{'Content-Type':'application/json'},</span></p>
-<p class="p1"><span class="s1">      body: JSON.stringify({action, payload})</span></p>
-<p class="p1"><span class="s1">    });</span></p>
-<p class="p1"><span class="s1">  } catch(e) { console.log('Sheets sync failed (local only)'); }</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// INIT</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function init() {</span></p>
-<p class="p1"><span class="s1">  allData = loadLocal();</span></p>
-<p class="p1"><span class="s1">  currentUser = loadCurrentUser();</span></p>
-<p class="p1"><span class="s1">  renderActivePills();</span></p>
-<p class="p1"><span class="s1">  if(currentUser &amp;&amp; allData[currentUser]) {</span></p>
-<p class="p1"><span class="s1">    showDashboard();</span></p>
-<p class="p1"><span class="s1">  }</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// JOIN</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function joinRace() {</span></p>
-<p class="p1"><span class="s1">  const val = document.getElementById('join-input').value.trim();</span></p>
-<p class="p1"><span class="s1">  if(!val) return;</span></p>
-<p class="p1"><span class="s1">  const name = val.charAt(0).toUpperCase()+val.slice(1).toLowerCase();</span></p>
-<p class="p1"><span class="s1">  if(!allData[name]) {</span></p>
-<p class="p1"><span class="s1">    allData[name] = { pts:0, streak:0, maxStreak:0, checkins:[], completions:{}, badges:[], ptsHistory:[] };</span></p>
-<p class="p1"><span class="s1">  }</span></p>
-<p class="p1"><span class="s1">  currentUser = name;</span></p>
-<p class="p1"><span class="s1">  localStorage.setItem('lacourse_user', name);</span></p>
-<p class="p1"><span class="s1">  saveLocal();</span></p>
-<p class="p1"><span class="s1">  syncToSheets('join', {name});</span></p>
-<p class="p1"><span class="s1">  renderActivePills();</span></p>
-<p class="p1"><span class="s1">  showDashboard();</span></p>
-<p class="p1"><span class="s1">  showToast(`Bienvenue ${name} ! 🎉`, '🏁');</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function renderActivePills() {</span></p>
-<p class="p1"><span class="s1">  const c = document.getElementById('active-pills');</span></p>
-<p class="p1"><span class="s1">  if(!c) return;</span></p>
-<p class="p1"><span class="s1">  const names = Object.keys(allData);</span></p>
-<p class="p1"><span class="s1">  c.innerHTML = names.length ? names.map(n=&gt;`</span></p>
-<p class="p1"><span class="s1">    &lt;div class="pill" onclick="quickView('${n}')"&gt;</span></p>
-<p class="p1"><span class="s1">      ${avatar(n,22)}</span></p>
-<p class="p1"><span class="s1">      &lt;span&gt;${n}&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;span class="pill-pct"&gt;${pct(allData[n])}%&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;`).join('') : '';</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function quickView(name) {</span></p>
-<p class="p1"><span class="s1">  if(!currentUser) { document.getElementById('join-input').value=name; joinRace(); return; }</span></p>
-<p class="p1"><span class="s1">  currentUser=name; localStorage.setItem('lacourse_user',name);</span></p>
-<p class="p1"><span class="s1">  showDashboard();</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// DASHBOARD</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function showDashboard() {</span></p>
-<p class="p1"><span class="s1">  document.getElementById('login-section').style.display='none';</span></p>
-<p class="p1"><span class="s1">  document.getElementById('dashboard-section').style.display='block';</span></p>
-<p class="p1"><span class="s1">  document.getElementById('nav-name').style.display='block';</span></p>
-<p class="p1"><span class="s1">  document.getElementById('nav-name').textContent=currentUser;</span></p>
-<p class="p1"><span class="s1">  goTo('accueil');</span></p>
-<p class="p1"><span class="s1">  renderDashboard();</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function renderDashboard() {</span></p>
-<p class="p1"><span class="s1">  if(!currentUser || !allData[currentUser]) return;</span></p>
-<p class="p1"><span class="s1">  const r = allData[currentUser];</span></p>
-<p class="p1"><span class="s1">  const p = pct(r);</span></p>
-<p class="p1"><span class="s1">  const streak = calcStreak(r.checkins||[]);</span></p>
-<p class="p1"><span class="s1">  r.streak = streak;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">  // greeting</span></p>
-<p class="p1"><span class="s1">  const h = new Date().getHours();</span></p>
-<p class="p1"><span class="s1">  const gr = h&lt;12?'Bonjour':'Bonsoir';</span></p>
-<p class="p1"><span class="s1">  document.getElementById('today-greeting').textContent = `${gr}, ${currentUser} !`;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">  // check checkin</span></p>
-<p class="p1"><span class="s1">  const todayStr = today();</span></p>
-<p class="p1"><span class="s1">  const already = (r.checkins||[]).includes(todayStr);</span></p>
-<p class="p1"><span class="s1">  const btn = document.getElementById('checkin-btn');</span></p>
-<p class="p1"><span class="s1">  btn.disabled = already;</span></p>
-<p class="p1"><span class="s1">  btn.textContent = already ? '✓ Déjà check-in !' : '✓ Je suis là aujourd\'hui';</span></p>
-<p class="p1"><span class="s1">  document.getElementById('today-sub').textContent = already</span></p>
-<p class="p1"><span class="s1">    ? `Streak actuel : ${streak} jour${streak&gt;1?'s':''} 🔥`</span></p>
-<p class="p1"><span class="s1">    : 'Check-in pour garder ton streak 🔥';</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">  // stats</span></p>
-<p class="p1"><span class="s1">  document.getElementById('dash-pts').textContent = totalPts(r);</span></p>
-<p class="p1"><span class="s1">  document.getElementById('dash-streak').textContent = streak+'🔥';</span></p>
-<p class="p1"><span class="s1">  document.getElementById('dash-modules').textContent = p+'%';</span></p>
-<p class="p1"><span class="s1">  document.getElementById('streak-badge-dash').textContent = `🔥 ${streak} jour${streak&gt;1?'s':''}`;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">  // heatmap</span></p>
-<p class="p1"><span class="s1">  renderHeatmap('heatmap-dash', r.checkins||[]);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">  // badges</span></p>
-<p class="p1"><span class="s1">  checkAndUpdateBadges(r);</span></p>
-<p class="p1"><span class="s1">  renderBadgesDash(r);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">  // charts</span></p>
-<p class="p1"><span class="s1">  setTimeout(()=&gt;{ renderRadarChart(r); renderLineChart(r); }, 100);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// CHECKIN</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function doCheckin() {</span></p>
-<p class="p1"><span class="s1">  if(!currentUser) return;</span></p>
-<p class="p1"><span class="s1">  const r = allData[currentUser];</span></p>
-<p class="p1"><span class="s1">  const todayStr = today();</span></p>
-<p class="p1"><span class="s1">  if(!(r.checkins||[]).includes(todayStr)) {</span></p>
-<p class="p1"><span class="s1">    if(!r.checkins) r.checkins=[];</span></p>
-<p class="p1"><span class="s1">    r.checkins.push(todayStr);</span></p>
-<p class="p1"><span class="s1">    r.pts = (r.pts||0) + 2;</span></p>
-<p class="p1"><span class="s1">    if(!r.ptsHistory) r.ptsHistory=[];</span></p>
-<p class="p1"><span class="s1">    r.ptsHistory.push({date:todayStr, pts:r.pts});</span></p>
-<p class="p1"><span class="s1">  }</span></p>
-<p class="p1"><span class="s1">  saveLocal();</span></p>
-<p class="p1"><span class="s1">  syncToSheets('checkin', {name:currentUser, date:todayStr});</span></p>
-<p class="p1"><span class="s1">  showToast('+2 points ! Streak maintenu 🔥', '🔥');</span></p>
-<p class="p1"><span class="s1">  renderDashboard();</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// STREAK CALC</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function calcStreak(checkins) {</span></p>
-<p class="p1"><span class="s1">  if(!checkins||!checkins.length) return 0;</span></p>
-<p class="p1"><span class="s1">  const sorted = [...checkins].sort().reverse();</span></p>
-<p class="p1"><span class="s1">  const t = today();</span></p>
-<p class="p1"><span class="s1">  let streak=0, d=new Date(t);</span></p>
-<p class="p1"><span class="s1">  for(let i=0;i&lt;60;i++) {</span></p>
-<p class="p1"><span class="s1">    const ds = d.toISOString().split('T')[0];</span></p>
-<p class="p1"><span class="s1">    if(sorted.includes(ds)) { streak++; d.setDate(d.getDate()-1); }</span></p>
-<p class="p1"><span class="s1">    else if(i===0) { d.setDate(d.getDate()-1); } // allow today not yet checked</span></p>
-<p class="p1"><span class="s1">    else break;</span></p>
-<p class="p1"><span class="s1">  }</span></p>
-<p class="p1"><span class="s1">  return streak;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// HEATMAP</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function renderHeatmap(id, checkins) {</span></p>
-<p class="p1"><span class="s1">  const el = document.getElementById(id);</span></p>
-<p class="p1"><span class="s1">  if(!el) return;</span></p>
-<p class="p1"><span class="s1">  let html='';</span></p>
-<p class="p1"><span class="s1">  const t = new Date();</span></p>
-<p class="p1"><span class="s1">  for(let i=29;i&gt;=0;i--) {</span></p>
-<p class="p1"><span class="s1">    const d = new Date(t); d.setDate(t.getDate()-i);</span></p>
-<p class="p1"><span class="s1">    const ds = d.toISOString().split('T')[0];</span></p>
-<p class="p1"><span class="s1">    const hits = checkins.filter(c=&gt;c===ds).length;</span></p>
-<p class="p1"><span class="s1">    const cls = hits&gt;=4?'day4':hits&gt;=3?'day3':hits&gt;=2?'day2':hits&gt;=1?'day1':'';</span></p>
-<p class="p1"><span class="s1">    const dd = d.toLocaleDateString('fr',{day:'numeric',month:'short'});</span></p>
-<p class="p1"><span class="s1">    html+=`&lt;div class="hm-cell ${cls}" title="${dd}: ${hits} activité${hits&gt;1?'s':''}"&gt;&lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1">  }</span></p>
-<p class="p1"><span class="s1">  el.innerHTML=html;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// BADGES</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function checkAndUpdateBadges(r) {</span></p>
-<p class="p1"><span class="s1">  if(!r.badges) r.badges=[];</span></p>
-<p class="p1"><span class="s1">  const streak=calcStreak(r.checkins||[]);</span></p>
-<p class="p1"><span class="s1">  const doneCount=Object.keys(r.completions||{}).length;</span></p>
-<p class="p1"><span class="s1">  const has=id=&gt;r.badges.includes(id);</span></p>
-<p class="p1"><span class="s1">  const add=id=&gt;{ if(!has(id)){ r.badges.push(id); showToast(`Badge débloqué : ${ALL_BADGES.find(b=&gt;b.id===id)?.label} !`,'🏆'); } };</span></p>
-<p class="p1"><span class="s1">  if(doneCount&gt;=1) add('first');</span></p>
-<p class="p1"><span class="s1">  if(streak&gt;=7) add('streak7');</span></p>
-<p class="p1"><span class="s1">  if(streak&gt;=14) add('streak14');</span></p>
-<p class="p1"><span class="s1">  if(doneCount&gt;=Math.ceil(FORMATIONS.length/2)) add('half');</span></p>
-<p class="p1"><span class="s1">  if(doneCount&gt;=FORMATIONS.length) add('done');</span></p>
-<p class="p1"><span class="s1">  // perfect &amp; speedy are set from quiz/completion</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function renderBadgesDash(r) {</span></p>
-<p class="p1"><span class="s1">  const el=document.getElementById('badges-dash');</span></p>
-<p class="p1"><span class="s1">  if(!el) return;</span></p>
-<p class="p1"><span class="s1">  el.innerHTML=ALL_BADGES.map(b=&gt;`</span></p>
-<p class="p1"><span class="s1">    &lt;div class="badge-item ${(r.badges||[]).includes(b.id)?'unlocked':'locked'}"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;span&gt;${b.icon}&lt;/span&gt;&lt;span&gt;${b.label}&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;`).join('');</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// CHARTS</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function renderRadarChart(r) {</span></p>
-<p class="p1"><span class="s1">  const el=document.getElementById('chart-radar');</span></p>
-<p class="p1"><span class="s1">  if(!el) return;</span></p>
-<p class="p1"><span class="s1">  if(chartRadar) chartRadar.destroy();</span></p>
-<p class="p1"><span class="s1">  const labels=FORMATIONS.map(f=&gt;f.title.split(' ').slice(0,2).join(' '));</span></p>
-<p class="p1"><span class="s1">  const data=FORMATIONS.map(f=&gt;r.completions&amp;&amp;r.completions[f.id]?r.completions[f.id].score||0:0);</span></p>
-<p class="p1"><span class="s1">  chartRadar=new Chart(el,{</span></p>
-<p class="p1"><span class="s1">    type:'radar',</span></p>
-<p class="p1"><span class="s1">    data:{labels,datasets:[{</span></p>
-<p class="p1"><span class="s1">      label:'Score',data,</span></p>
-<p class="p1"><span class="s1">      borderColor:'#7c5cfc',backgroundColor:'rgba(124,92,252,0.15)',</span></p>
-<p class="p1"><span class="s1">      pointBackgroundColor:'#c084fc',borderWidth:2,pointRadius:4,</span></p>
-<p class="p1"><span class="s1">    }]},</span></p>
-<p class="p1"><span class="s1">    options:{</span></p>
-<p class="p1"><span class="s1">      responsive:true,maintainAspectRatio:false,</span></p>
-<p class="p1"><span class="s1">      scales:{r:{grid:{color:'rgba(255,255,255,0.07)'},ticks:{display:false},pointLabels:{color:'#9090b0',font:{size:10}},suggestedMin:0,suggestedMax:100}},</span></p>
-<p class="p1"><span class="s1">      plugins:{legend:{display:false}},</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p1"><span class="s1">  });</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function renderLineChart(r) {</span></p>
-<p class="p1"><span class="s1">  const el=document.getElementById('chart-line');</span></p>
-<p class="p1"><span class="s1">  if(!el) return;</span></p>
-<p class="p1"><span class="s1">  if(chartLine) chartLine.destroy();</span></p>
-<p class="p1"><span class="s1">  const hist=r.ptsHistory||[];</span></p>
-<p class="p1"><span class="s1">  const labels=hist.length?hist.map(h=&gt;h.date.slice(5)):['Auj.'];</span></p>
-<p class="p1"><span class="s1">  const data=hist.length?hist.map(h=&gt;h.pts):[0];</span></p>
-<p class="p1"><span class="s1">  chartLine=new Chart(el,{</span></p>
-<p class="p1"><span class="s1">    type:'line',</span></p>
-<p class="p1"><span class="s1">    data:{labels,datasets:[{</span></p>
-<p class="p1"><span class="s1">      label:'Points',data,</span></p>
-<p class="p1"><span class="s1">      borderColor:'#c084fc',backgroundColor:'rgba(192,132,252,0.1)',</span></p>
-<p class="p1"><span class="s1">      borderWidth:2,pointRadius:3,pointBackgroundColor:'#c084fc',fill:true,tension:0.4</span></p>
-<p class="p1"><span class="s1">    }]},</span></p>
-<p class="p1"><span class="s1">    options:{</span></p>
-<p class="p1"><span class="s1">      responsive:true,maintainAspectRatio:false,</span></p>
-<p class="p1"><span class="s1">      scales:{</span></p>
-<p class="p1"><span class="s1">        x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#5a5a7a',font:{size:10},maxTicksLimit:6}},</span></p>
-<p class="p1"><span class="s1">        y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#5a5a7a',font:{size:10}}}</span></p>
-<p class="p1"><span class="s1">      },</span></p>
-<p class="p1"><span class="s1">      plugins:{legend:{display:false}},</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p1"><span class="s1">  });</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// LEADERBOARD</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function renderLeaderboard() {</span></p>
-<p class="p1"><span class="s1">  const sorted=Object.entries(allData).sort((a,b)=&gt;totalPts(b[1])-totalPts(a[1]));</span></p>
-<p class="p1"><span class="s1">  document.getElementById('lb-count').textContent=`${sorted.length} coureur${sorted.length&gt;1?'s':''}`;</span></p>
-<p class="p1"><span class="s1">  const rankCls=['g','s','b'];</span></p>
-<p class="p1"><span class="s1">  const rankIcon=['🥇','🥈','🥉'];</span></p>
-<p class="p1"><span class="s1">  document.getElementById('leaderboard-list').innerHTML=sorted.map(([name,r],i)=&gt;{</span></p>
-<p class="p1"><span class="s1">    const p=pct(r); const fill=p&gt;=80?'#10b981':p&gt;=50?'#f59e0b':'#7c5cfc';</span></p>
-<p class="p1"><span class="s1">    return `&lt;div class="lb-row ${i===0?'top1':''}" onclick="viewProfile('${name}')"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="lb-rank ${rankCls[i]||''}"&gt;${rankIcon[i]||'#'+(i+1)}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      ${avatar(name)}</span></p>
-<p class="p1"><span class="s1">      &lt;div class="lb-info"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="lb-name"&gt;${name}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="lb-sub"&gt;${Object.keys(r.completions||{}).length}/${FORMATIONS.length} formations · streak ${calcStreak(r.checkins||[])}🔥&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="pbar-wrap"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="pbar-track"&gt;&lt;div class="pbar-fill" style="width:${p}%;background:${fill};"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="pbar-label"&gt;&lt;span&gt;${p}%&lt;/span&gt;&lt;span&gt;${Object.keys(r.completions||{}).length} modules&lt;/span&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="lb-right"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="lb-pts"&gt;${totalPts(r)}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="lb-pts-lbl"&gt;pts&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1">  }).join('')||'&lt;p style="color:var(--text2);text-align:center;padding:2rem;"&gt;Personne n\'a encore rejoint la course.&lt;/p&gt;';</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// FORMATIONS</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function renderFormations() {</span></p>
-<p class="p1"><span class="s1">  const r=currentUser&amp;&amp;allData[currentUser]?allData[currentUser]:null;</span></p>
-<p class="p1"><span class="s1">  document.getElementById('formations-list').innerHTML=FORMATIONS.map(f=&gt;{</span></p>
-<p class="p1"><span class="s1">    const completers=Object.entries(allData).filter(([n,d])=&gt;d.completions&amp;&amp;d.completions[f.id]);</span></p>
-<p class="p1"><span class="s1">    const myDone=r&amp;&amp;r.completions&amp;&amp;r.completions[f.id];</span></p>
-<p class="p1"><span class="s1">    const p=Math.round(completers.length/Math.max(Object.keys(allData).length,1)*100);</span></p>
-<p class="p1"><span class="s1">    const avs=completers.slice(0,4).map(([n])=&gt;{const c=getColor(n);return `&lt;div class="fc-av" style="background:${c.bg};color:${c.fg};"&gt;${n[0]}&lt;/div&gt;`;}).join('');</span></p>
-<p class="p1"><span class="s1">    return `&lt;div class="formation-card"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="fc-header"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="fc-icon"&gt;${f.icon}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;div class="fc-title"&gt;${f.title}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;div class="fc-meta"&gt;${f.duree} · ${f.pts} pts&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;p style="font-size:13px;color:var(--text2);margin-bottom:1rem;"&gt;${f.desc}&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1">      ${myDone?`&lt;div style="font-size:12px;color:var(--green);margin-bottom:8px;"&gt;✓ Terminée — Score : ${myDone.score}%&lt;/div&gt;`:''}</span></p>
-<p class="p1"><span class="s1">      &lt;div class="fc-completions"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="fc-avatars"&gt;${avs}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="fc-pbar-wrap" style="flex:1;margin-left:${completers.length?'6px':'0'};"&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;div class="pbar-track"&gt;&lt;div class="pbar-fill" style="width:${p}%;background:var(--accent);"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;div style="font-size:11px;color:var(--text2);margin-top:3px;"&gt;${p}% de la classe a terminé&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div style="display:flex;gap:8px;margin-top:1rem;"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;a href="${f.url}" target="_blank" class="btn-link"&gt;📖 Voir la formation ↗&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1">        ${!myDone&amp;&amp;currentUser?`&lt;button class="btn-done" onclick="openQuiz('${f.id}')"&gt;✓ J'ai terminé&lt;/button&gt;`:''}</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1">  }).join('');</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// QUIZ</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function openQuiz(fId) {</span></p>
-<p class="p1"><span class="s1">  if(!currentUser) { showToast('Rejoins la course d\'abord !','⚠️'); return; }</span></p>
-<p class="p1"><span class="s1">  currentQuizFormation = FORMATIONS.find(f=&gt;f.id===fId);</span></p>
-<p class="p1"><span class="s1">  if(!currentQuizFormation) return;</span></p>
-<p class="p1"><span class="s1">  quizAnswers={};</span></p>
-<p class="p1"><span class="s1">  document.getElementById('quiz-title').textContent=currentQuizFormation.title;</span></p>
-<p class="p1"><span class="s1">  document.getElementById('quiz-sub').textContent=`${currentQuizFormation.quiz.length} question${currentQuizFormation.quiz.length&gt;1?'s'':''} · +${currentQuizFormation.pts} pts si réussi`;</span></p>
-<p class="p1"><span class="s1">  document.getElementById('quiz-result').style.display='none';</span></p>
-<p class="p1"><span class="s1">  document.getElementById('quiz-actions').style.display='flex';</span></p>
-<p class="p1"><span class="s1">  document.getElementById('quiz-questions').innerHTML=currentQuizFormation.quiz.map((q,qi)=&gt;`</span></p>
-<p class="p1"><span class="s1">    &lt;div class="q-item" id="q-${qi}"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="q-text"&gt;${qi+1}. ${q.q}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="q-opts"&gt;</span></p>
-<p class="p1"><span class="s1">        ${q.opts.map((o,oi)=&gt;`&lt;div class="q-opt" id="opt-${qi}-${oi}" onclick="selectOpt(${qi},${oi})"&gt;${o}&lt;/div&gt;`).join('')}</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;`).join('');</span></p>
-<p class="p1"><span class="s1">  document.getElementById('quiz-overlay').classList.add('open');</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function selectOpt(qi,oi) {</span></p>
-<p class="p1"><span class="s1">  // deselect others in same question</span></p>
-<p class="p1"><span class="s1">  const q=currentQuizFormation.quiz[qi];</span></p>
-<p class="p1"><span class="s1">  q.opts.forEach((_,i)=&gt;document.getElementById(`opt-${qi}-${i}`)?.classList.remove('selected'));</span></p>
-<p class="p1"><span class="s1">  document.getElementById(`opt-${qi}-${oi}`)?.classList.add('selected');</span></p>
-<p class="p1"><span class="s1">  quizAnswers[qi]=oi;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function submitQuiz() {</span></p>
-<p class="p1"><span class="s1">  const q=currentQuizFormation;</span></p>
-<p class="p1"><span class="s1">  if(Object.keys(quizAnswers).length&lt;q.quiz.length) { showToast('Réponds à toutes les questions !','⚠️'); return; }</span></p>
-<p class="p1"><span class="s1">  let correct=0;</span></p>
-<p class="p1"><span class="s1">  q.quiz.forEach((qu,qi)=&gt;{</span></p>
-<p class="p1"><span class="s1">    const sel=document.getElementById(`opt-${qi}-${quizAnswers[qi]}`);</span></p>
-<p class="p1"><span class="s1">    const corr=document.getElementById(`opt-${qi}-${qu.ans}`);</span></p>
-<p class="p1"><span class="s1">    if(quizAnswers[qi]===qu.ans) { correct++; sel?.classList.add('correct'); }</span></p>
-<p class="p1"><span class="s1">    else { sel?.classList.add('wrong'); corr?.classList.add('correct'); }</span></p>
-<p class="p1"><span class="s1">    // disable all opts</span></p>
-<p class="p1"><span class="s1">    qu.opts.forEach((_,i)=&gt;{ const el=document.getElementById(`opt-${qi}-${i}`); if(el) el.style.pointerEvents='none'; });</span></p>
-<p class="p1"><span class="s1">  });</span></p>
-<p class="p1"><span class="s1">  const score=Math.round(correct/q.quiz.length*100);</span></p>
-<p class="p1"><span class="s1">  const r=allData[currentUser];</span></p>
-<p class="p1"><span class="s1">  // save completion</span></p>
-<p class="p1"><span class="s1">  if(!r.completions) r.completions={};</span></p>
-<p class="p1"><span class="s1">  r.completions[q.id]={score, date:today()};</span></p>
-<p class="p1"><span class="s1">  // points</span></p>
-<p class="p1"><span class="s1">  let ptsEarned=q.pts;</span></p>
-<p class="p1"><span class="s1">  if(score===100) ptsEarned+=10;</span></p>
-<p class="p1"><span class="s1">  else if(score&gt;=80) ptsEarned+=5;</span></p>
-<p class="p1"><span class="s1">  r.pts=(r.pts||0)+ptsEarned;</span></p>
-<p class="p1"><span class="s1">  if(!r.ptsHistory) r.ptsHistory=[];</span></p>
-<p class="p1"><span class="s1">  r.ptsHistory.push({date:today(),pts:r.pts});</span></p>
-<p class="p1"><span class="s1">  // badges</span></p>
-<p class="p1"><span class="s1">  if(score===100) { if(!r.badges) r.badges=[]; if(!r.badges.includes('perfect')) r.badges.push('perfect'); }</span></p>
-<p class="p1"><span class="s1">  // speedy : 2 formations dans le même jour</span></p>
-<p class="p1"><span class="s1">  const todayDone=Object.values(r.completions).filter(c=&gt;c.date===today()).length;</span></p>
-<p class="p1"><span class="s1">  if(todayDone&gt;=2 &amp;&amp; !r.badges.includes('speedy')) r.badges.push('speedy');</span></p>
-<p class="p1"><span class="s1">  checkAndUpdateBadges(r);</span></p>
-<p class="p1"><span class="s1">  saveLocal();</span></p>
-<p class="p1"><span class="s1">  syncToSheets('completion',{name:currentUser,fId:q.id,score,pts:r.pts});</span></p>
-<p class="p1"><span class="s1">  // show result</span></p>
-<p class="p1"><span class="s1">  const numEl=document.getElementById('quiz-score-num');</span></p>
-<p class="p1"><span class="s1">  numEl.textContent=score+'%';</span></p>
-<p class="p1"><span class="s1">  numEl.className='quiz-score '+(score&gt;=80?'good':score&gt;=50?'med':'bad');</span></p>
-<p class="p1"><span class="s1">  document.getElementById('quiz-score-msg').textContent=score&gt;=80?'Excellent travail ! 🎉':score&gt;=50?'Pas mal, continue !':'Relis la formation et réessaie';</span></p>
-<p class="p1"><span class="s1">  document.getElementById('quiz-pts-earned').textContent=`+${ptsEarned} points gagnés`;</span></p>
-<p class="p1"><span class="s1">  document.getElementById('quiz-result').style.display='block';</span></p>
-<p class="p1"><span class="s1">  document.getElementById('quiz-actions').style.display='none';</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function closeQuiz() {</span></p>
-<p class="p1"><span class="s1">  document.getElementById('quiz-overlay').classList.remove('open');</span></p>
-<p class="p1"><span class="s1">  renderFormations();</span></p>
-<p class="p1"><span class="s1">  renderDashboard();</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// PROFIL</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">function viewProfile(name) {</span></p>
-<p class="p1"><span class="s1">  currentUser=name; localStorage.setItem('lacourse_user',name);</span></p>
-<p class="p1"><span class="s1">  goTo('profil');</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function renderProfil() {</span></p>
-<p class="p1"><span class="s1">  if(!currentUser||!allData[currentUser]) {</span></p>
-<p class="p1"><span class="s1">    document.getElementById('profil-content').innerHTML='&lt;p style="color:var(--text2);text-align:center;padding:3rem;"&gt;Rejoins la course pour voir ton profil.&lt;/p&gt;';</span></p>
-<p class="p1"><span class="s1">    return;</span></p>
-<p class="p1"><span class="s1">  }</span></p>
-<p class="p1"><span class="s1">  const r=allData[currentUser];</span></p>
-<p class="p1"><span class="s1">  const streak=calcStreak(r.checkins||[]);</span></p>
-<p class="p1"><span class="s1">  const p=pct(r);</span></p>
-<p class="p1"><span class="s1">  const rank=Object.entries(allData).sort((a,b)=&gt;totalPts(b[1])-totalPts(a[1])).findIndex(([n])=&gt;n===currentUser)+1;</span></p>
-<p class="p1"><span class="s1">  const c=getColor(currentUser);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">  // assiduité (dernier 7 jours)</span></p>
-<p class="p1"><span class="s1">  const days=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];</span></p>
-<p class="p1"><span class="s1">  let assidRows='';</span></p>
-<p class="p1"><span class="s1">  for(let i=6;i&gt;=0;i--) {</span></p>
-<p class="p1"><span class="s1">    const d=new Date(); d.setDate(d.getDate()-i);</span></p>
-<p class="p1"><span class="s1">    const ds=d.toISOString().split('T')[0];</span></p>
-<p class="p1"><span class="s1">    const dn=days[d.getDay()===0?6:d.getDay()-1];</span></p>
-<p class="p1"><span class="s1">    const done=(r.checkins||[]).includes(ds);</span></p>
-<p class="p1"><span class="s1">    const stars=done?Math.min(5,3+Math.round(Math.random()*2)):0; // dummy stars, remplace par vrai scoring</span></p>
-<p class="p1"><span class="s1">    assidRows+=`&lt;div class="assid-row"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;span style="font-size:13px;font-weight:500;width:30px;color:var(--text2)"&gt;${dn}&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;span style="font-size:12px;color:var(--text3);width:80px;"&gt;${ds.slice(5)}&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="assid-stars"&gt;${[1,2,3,4,5].map(s=&gt;`&lt;span class="star ${s&lt;=stars?'on':'off'}"&gt;★&lt;/span&gt;`).join('')}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;span style="margin-left:8px;font-size:12px;color:${done?'var(--green)':'var(--text3)'};"&gt;${done?'✓ Présent':'—'}&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1">  }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">  document.getElementById('profil-content').innerHTML=`</span></p>
-<p class="p1"><span class="s1">    &lt;div class="profile-hero fadeUp"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="profile-big-av" style="background:${c.bg};color:${c.fg};"&gt;${currentUser[0].toUpperCase()}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="profile-name"&gt;${currentUser}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="profile-rank"&gt;#${rank} au classement · ${Object.keys(allData).length} coureurs&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;"&gt;</span></p>
-<p class="p1"><span class="s1">          ${(r.badges||[]).map(bid=&gt;{ const b=ALL_BADGES.find(x=&gt;x.id===bid); return b?`&lt;span class="streak-badge" style="font-size:11px;"&gt;${b.icon} ${b.label}&lt;/span&gt;`:''; }).join('')}</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;div class="grid-3 fadeUp d1" style="margin-bottom:1rem;"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="stat-mini"&gt;&lt;div class="stat-mini-num" style="color:var(--accent2);"&gt;${totalPts(r)}&lt;/div&gt;&lt;div class="stat-mini-lbl"&gt;Points total&lt;/div&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="stat-mini"&gt;&lt;div class="stat-mini-num" style="color:var(--gold);"&gt;${streak}🔥&lt;/div&gt;&lt;div class="stat-mini-lbl"&gt;Streak actuel&lt;/div&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="stat-mini"&gt;&lt;div class="stat-mini-num" style="color:var(--green);"&gt;${p}%&lt;/div&gt;&lt;div class="stat-mini-lbl"&gt;Progression&lt;/div&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;div class="grid-2 fadeUp d2" style="margin-bottom:1rem;"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="sec-title" style="font-size:15px;margin-bottom:1rem;"&gt;Formations&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        ${FORMATIONS.map(f=&gt;{</span></p>
-<p class="p1"><span class="s1">          const done=r.completions&amp;&amp;r.completions[f.id];</span></p>
-<p class="p1"><span class="s1">          return `&lt;div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);"&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div style="width:20px;height:20px;border-radius:50%;border:1.5px solid ${done?'var(--green)':'var(--border2)'};background:${done?'rgba(16,185,129,0.15)':'transparent'};display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--green);flex-shrink:0;"&gt;${done?'✓':''}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;span style="flex:1;font-size:13px;"&gt;${f.icon} ${f.title}&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">            ${done?`&lt;span style="font-size:12px;color:var(--text2);"&gt;${done.score}%&lt;/span&gt;`:''}</span></p>
-<p class="p1"><span class="s1">          &lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1">        }).join('')}</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="sec-title" style="font-size:15px;margin-bottom:1rem;"&gt;Assiduité — 7 jours&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        ${assidRows}</span></p>
-<p class="p1"><span class="s1">        &lt;div style="margin-top:1rem;"&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;div class="sec-title" style="font-size:15px;margin-bottom:8px;"&gt;Badges&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;div class="badges-grid"&gt;</span></p>
-<p class="p1"><span class="s1">            ${ALL_BADGES.map(b=&gt;`&lt;div class="badge-item ${(r.badges||[]).includes(b.id)?'unlocked':'locked'}" title="${b.desc}"&gt;${b.icon} ${b.label}&lt;/div&gt;`).join('')}</span></p>
-<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;div class="card fadeUp d3"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="sec-title" style="font-size:15px;margin-bottom:8px;"&gt;Activité — 30 jours&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="heatmap" id="heatmap-profil"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">  `;</span></p>
-<p class="p1"><span class="s1">  renderHeatmap('heatmap-profil', r.checkins||[]);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">// BOOT</span></p>
-<p class="p1"><span class="s1">// ============================================================</span></p>
-<p class="p1"><span class="s1">document.addEventListener('DOMContentLoaded', init);</span></p>
-<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
+<nav>
+  <div class="nav-logo">LA <span>COURSE</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="goTo('accueil')">Accueil</button>
+    <button class="nav-tab" onclick="goTo('classement')">Classement</button>
+    <button class="nav-tab" onclick="goTo('formations')">Formations</button>
+  </div>
+</nav>
+<main>
+  <div class="page active" id="p-accueil">
+    <div id="login-section">
+      <div class="hero">
+        <h1>Entre dans<br><em>la course</em></h1>
+        <div class="join-box">
+          <input type="text" id="join-input" placeholder="Ton prénom...">
+          <button class="btn-primary" onclick="joinRace()">Rejoindre</button>
+        </div>
+      </div>
+    </div>
+    <div id="dashboard-section" style="display:none">
+      <div class="grid-3">
+        <div class="stat-mini"><div class="stat-mini-num" id="d-pts">0</div><div>Points</div></div>
+        <div class="stat-mini"><div class="stat-mini-num" id="d-streak">0🔥</div><div>Streak</div></div>
+      </div>
+      <div class="card"><h3>Bienvenue dans ton espace de formation !</h3></div>
+    </div>
+  </div>
+  <div class="page" id="p-classement">
+    <h2>Classement</h2>
+    <div id="lb-list"></div>
+  </div>
+  <div class="page" id="p-formations">
+    <h2>Formations disponibles</h2>
+    <div id="f-list" class="grid-3" style="margin-top:1rem;"></div>
+  </div>
+</main>
+
+<script>
+let currentUser = localStorage.getItem('user');
+let data = JSON.parse(localStorage.getItem('raceData') || '{}');
+
+const FORMATIONS = [
+  { id:'f1', title:'Les Bases', pts:10, icon:'📐' },
+  { id:'f2', title:'Expertise', pts:20, icon:'🚀' }
+];
+
+function goTo(p) {
+  document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('p-'+p).classList.add('active');
+}
+
+function joinRace() {
+  const name = document.getElementById('join-input').value.trim();
+  if(!name) return;
+  currentUser = name;
+  localStorage.setItem('user', name);
+  if(!data[name]) data[name] = { pts:0, streak:1 };
+  save();
+  showDash();
+}
+
+function save() { localStorage.setItem('raceData', JSON.stringify(data)); }
+
+function showDash() {
+  document.getElementById('login-section').style.display='none';
+  document.getElementById('dashboard-section').style.display='block';
+  document.getElementById('d-pts').textContent = data[currentUser].pts;
+  renderFormations();
+  renderLB();
+}
+
+function renderFormations() {
+  document.getElementById('f-list').innerHTML = FORMATIONS.map(f=>`
+    <div class="card">
+      <h3>${f.icon} ${f.title}</h3>
+      <p>${f.pts} points à gagner</p>
+      <button class="btn-primary" style="margin-top:10px" onclick="addPts(${f.pts})">Terminer</button>
+    </div>
+  `).join('');
+}
+
+function addPts(p) {
+  data[currentUser].pts += p;
+  save();
+  showDash();
+  alert('Points ajoutés !');
+}
+
+function renderLB() {
+  const sorted = Object.keys(data).sort((a,b)=>data[b].pts - data[a].pts);
+  document.getElementById('lb-list').innerHTML = sorted.map((n,i)=>`
+    <div class="lb-row">
+      <strong>#${i+1}</strong> ${n} - ${data[n].pts} pts
+    </div>
+  `).join('');
+}
+
+if(currentUser) showDash();
+</script>
 </body>
 </html>
