@@ -7,140 +7,1111 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0a0a0f; --bg2: #12121a; --bg3: #1a1a26; --card: #16161f;
-  --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
-  --accent: #7c5cfc; --accent2: #c084fc; --gold: #f59e0b;
-  --green: #10b981; --red: #ef4444; --text: #f0f0f8; --text2: #9090b0;
-  --font: 'Syne', sans-serif; --body: 'DM Sans', sans-serif; --r: 14px; --r2: 20px;
+  --bg: #0a0a0f;
+  --bg2: #12121a;
+  --bg3: #1a1a26;
+  --card: #16161f;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --accent: #7c5cfc;
+  --accent2: #c084fc;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --red: #ef4444;
+  --blue: #3b82f6;
+  --text: #f0f0f8;
+  --text2: #9090b0;
+  --text3: #5a5a7a;
+  --font: 'Syne', sans-serif;
+  --body: 'DM Sans', sans-serif;
+  --r: 14px;
+  --r2: 20px;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--text); font-family: var(--body); min-height: 100vh; overflow-x: hidden; }
-body::before { content:''; position:fixed; inset:0; pointer-events:none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); opacity: 0.4; }
-nav { position: sticky; top:0; z-index:100; background: rgba(10,10,15,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); display: flex; align-items:center; justify-content:space-between; padding: 0 2rem; height: 60px; }
-.nav-logo { font-family: var(--font); font-weight:800; font-size:18px; }
+
+/* NOISE TEXTURE */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* GLOW BG */
+.glow-bg {
+  position:fixed; top:-200px; left:50%; transform:translateX(-50%);
+  width:800px; height:600px; pointer-events:none; z-index:0;
+  background: radial-gradient(ellipse at center, rgba(124,92,252,0.12) 0%, transparent 70%);
+}
+
+/* NAV */
+nav {
+  position: sticky; top:0; z-index:100;
+  background: rgba(10,10,15,0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 2rem; height: 60px;
+}
+.nav-logo { font-family: var(--font); font-weight:800; font-size:18px; letter-spacing:-0.5px; }
 .nav-logo span { color: var(--accent2); }
 .nav-tabs { display:flex; gap:4px; }
-.nav-tab { padding: 6px 14px; border-radius: 8px; border:none; background:transparent; color: var(--text2); font-size:13px; cursor:pointer; }
-.nav-tab.active { background: var(--bg3); color: var(--text); }
-main { max-width:1100px; margin:0 auto; padding:2rem 1.5rem; }
+.nav-tab {
+  padding: 6px 14px; border-radius: 8px; border:none; background:transparent;
+  color: var(--text2); font-family: var(--body); font-size:13px; font-weight:500;
+  cursor:pointer; transition: all .2s;
+}
+.nav-tab:hover { background: var(--bg3); color: var(--text); }
+.nav-tab.active { background: var(--bg3); color: var(--text); border: 1px solid var(--border2); }
+.nav-user { font-size:13px; color: var(--text2); display:flex; align-items:center; gap:8px; }
+.user-dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow: 0 0 8px var(--green); }
+
+/* MAIN */
+main { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:2rem 1.5rem; }
 .page { display:none; }
 .page.active { display:block; }
-.hero { text-align:center; padding: 4rem 0; }
-.hero h1 { font-family:var(--font); font-size:clamp(2.5rem,6vw,4.5rem); font-weight:800; line-height:1; margin-bottom:1rem; }
+
+/* HERO / LOGIN */
+.hero { text-align:center; padding: 4rem 0 3rem; }
+.hero-tag {
+  display:inline-block; padding:5px 14px; border-radius:99px;
+  background: rgba(124,92,252,0.15); border:1px solid rgba(124,92,252,0.3);
+  font-size:12px; font-weight:500; color:var(--accent2); letter-spacing:1px;
+  text-transform:uppercase; margin-bottom:1.5rem;
+}
+.hero h1 {
+  font-family:var(--font); font-size:clamp(2.5rem,6vw,4.5rem); font-weight:800;
+  line-height:1.05; letter-spacing:-2px; margin-bottom:1rem;
+}
 .hero h1 em { font-style:normal; color:var(--accent2); }
-.join-box { display:inline-flex; gap:10px; background: var(--card); border:1px solid var(--border2); border-radius:var(--r2); padding: 8px 8px 8px 20px; }
-.join-box input { background:none; border:none; outline:none; color:var(--text); width:200px; }
-.btn-primary { background: var(--accent); color:#fff; border:none; border-radius:12px; padding: 10px 22px; font-weight:600; cursor:pointer; }
-.card { background:var(--card); border:1px solid var(--border); border-radius:var(--r2); padding:1.5rem; margin-bottom:1rem; }
-.grid-3 { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1rem; margin-bottom:1rem; }
-.stat-mini { background:var(--bg2); border:1px solid var(--border); border-radius:var(--r); padding:1rem; text-align:center; }
-.stat-mini-num { font-family:var(--font); font-weight:800; font-size:28px; }
-.lb-row { display:flex; align-items:center; gap:12px; padding:12px; border-radius:var(--r); background:var(--bg2); margin-bottom:8px; }
-.quiz-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.8); display:none; align-items:center; justify-content:center; z-index:200; }
+.hero p { font-size:16px; color:var(--text2); max-width:500px; margin:0 auto 2.5rem; line-height:1.7; }
+
+.join-box {
+  display:inline-flex; gap:10px; align-items:center;
+  background: var(--card); border:1px solid var(--border2); border-radius:var(--r2);
+  padding: 8px 8px 8px 20px;
+}
+.join-box input {
+  background:none; border:none; outline:none; color:var(--text);
+  font-family:var(--body); font-size:15px; width:200px;
+}
+.join-box input::placeholder { color:var(--text3); }
+.btn-primary {
+  background: var(--accent); color:#fff; border:none; border-radius:12px;
+  padding: 10px 22px; font-family:var(--font); font-weight:600; font-size:14px;
+  cursor:pointer; transition: all .2s; white-space:nowrap;
+}
+.btn-primary:hover { background: var(--accent2); transform:translateY(-1px); }
+.btn-primary:active { transform:translateY(0); }
+
+.active-pills { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:1.5rem; }
+.pill {
+  display:flex; align-items:center; gap:6px; padding:5px 12px 5px 6px;
+  background:var(--bg3); border:1px solid var(--border); border-radius:99px;
+  font-size:12px; color:var(--text2); cursor:pointer; transition:all .2s;
+}
+.pill:hover { border-color:var(--accent); color:var(--text); }
+.pill-av {
+  width:22px;height:22px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:10px;font-weight:700;
+}
+.pill-pct { color:var(--accent2); font-weight:600; }
+
+/* CARDS */
+.card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--r2);
+  padding:1.5rem;
+}
+.card-sm { padding:1rem 1.25rem; border-radius:var(--r); }
+
+/* GRID */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+.grid-auto { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
+
+/* SECTION HEADER */
+.sec-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; }
+.sec-title { font-family:var(--font); font-size:20px; font-weight:700; letter-spacing:-0.5px; }
+.sec-badge {
+  font-size:11px; font-weight:600; padding:3px 10px; border-radius:99px;
+  background:rgba(124,92,252,0.15); color:var(--accent2); border:1px solid rgba(124,92,252,0.25);
+}
+
+/* LEADERBOARD */
+.lb-row {
+  display:flex; align-items:center; gap:12px; padding:12px 16px;
+  border-radius:var(--r); border:1px solid var(--border);
+  margin-bottom:8px; background:var(--bg2);
+  cursor:pointer; transition:all .2s;
+}
+.lb-row:hover { border-color:var(--border2); background:var(--bg3); transform:translateX(3px); }
+.lb-row.top1 { border-color:rgba(245,158,11,0.4); background:rgba(245,158,11,0.05); }
+.lb-rank { font-family:var(--font); font-weight:800; font-size:18px; width:30px; text-align:center; }
+.lb-rank.g { color:var(--gold); }
+.lb-rank.s { color:#aaa; }
+.lb-rank.b { color:#cd7f32; }
+.lb-avatar {
+  width:38px;height:38px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-family:var(--font);font-weight:700;font-size:14px;flex-shrink:0;
+}
+.lb-info { flex:1; }
+.lb-name { font-family:var(--font); font-weight:600; font-size:14px; }
+.lb-sub { font-size:11px; color:var(--text2); margin-top:2px; }
+.lb-right { text-align:right; }
+.lb-pts { font-family:var(--font); font-weight:700; font-size:18px; color:var(--accent2); }
+.lb-pts-lbl { font-size:11px; color:var(--text3); }
+
+/* PROGRESS BAR */
+.pbar-wrap { flex:2; }
+.pbar-track {
+  height:6px; background:rgba(255,255,255,0.06); border-radius:99px; overflow:hidden; margin-bottom:4px;
+}
+.pbar-fill { height:100%; border-radius:99px; transition:width .8s cubic-bezier(.16,1,.3,1); }
+.pbar-label { font-size:11px; color:var(--text2); display:flex; justify-content:space-between; }
+
+/* STREAK */
+.streak-badge {
+  display:inline-flex; align-items:center; gap:5px; padding:4px 10px;
+  background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.25);
+  border-radius:99px; font-size:12px; font-weight:600; color:var(--gold);
+}
+
+/* FORMATIONS */
+.formation-card {
+  background:var(--bg2); border:1px solid var(--border); border-radius:var(--r2);
+  padding:1.25rem; transition:all .2s; position:relative; overflow:hidden;
+}
+.formation-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  opacity:0; transition:opacity .2s;
+}
+.formation-card:hover { border-color:var(--border2); transform:translateY(-2px); }
+.formation-card:hover::before { opacity:1; }
+.fc-header { display:flex; align-items:flex-start; gap:12px; margin-bottom:1rem; }
+.fc-icon {
+  width:42px;height:42px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:20px;background:var(--bg3);flex-shrink:0;
+}
+.fc-title { font-family:var(--font); font-weight:700; font-size:15px; line-height:1.3; }
+.fc-meta { font-size:12px; color:var(--text2); margin-top:3px; }
+.fc-completions { display:flex; align-items:center; gap:6px; margin-top:10px; }
+.fc-avatars { display:flex; }
+.fc-av {
+  width:24px;height:24px;border-radius:50%;border:2px solid var(--bg2);
+  display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;
+  margin-left:-6px;
+}
+.fc-av:first-child { margin-left:0; }
+.fc-pct-bar { flex:1; }
+.btn-link {
+  display:inline-flex;align-items:center;gap:6px;padding:8px 16px;
+  background:rgba(124,92,252,0.12);border:1px solid rgba(124,92,252,0.25);
+  border-radius:10px;color:var(--accent2);font-size:13px;font-weight:500;
+  text-decoration:none;transition:all .2s;cursor:pointer;
+}
+.btn-link:hover { background:rgba(124,92,252,0.2); }
+.btn-done {
+  display:inline-flex;align-items:center;gap:6px;padding:8px 16px;
+  background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);
+  border-radius:10px;color:var(--green);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;
+}
+.btn-done:hover { background:rgba(16,185,129,0.2); }
+
+/* QUIZ */
+.quiz-overlay {
+  position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);
+  z-index:200;display:none;align-items:center;justify-content:center;padding:1rem;
+}
 .quiz-overlay.open { display:flex; }
-.quiz-box { background:var(--card); padding:2rem; border-radius:var(--r2); max-width:500px; width:90%; }
+.quiz-box {
+  background:var(--card);border:1px solid var(--border2);border-radius:var(--r2);
+  padding:2rem;max-width:600px;width:100%;max-height:80vh;overflow-y:auto;
+}
+.quiz-title { font-family:var(--font);font-weight:800;font-size:22px;margin-bottom:0.5rem; }
+.quiz-sub { font-size:14px;color:var(--text2);margin-bottom:1.5rem; }
+.q-item { margin-bottom:1.5rem; }
+.q-text { font-weight:500;margin-bottom:0.75rem; }
+.q-opts { display:flex;flex-direction:column;gap:8px; }
+.q-opt {
+  padding:10px 14px;border-radius:10px;border:1px solid var(--border);
+  cursor:pointer;transition:all .15s;font-size:14px;background:var(--bg2);
+}
+.q-opt:hover { border-color:var(--accent);background:rgba(124,92,252,0.08); }
+.q-opt.selected { border-color:var(--accent);background:rgba(124,92,252,0.15);color:var(--accent2); }
+.q-opt.correct { border-color:var(--green);background:rgba(16,185,129,0.12);color:var(--green); }
+.q-opt.wrong { border-color:var(--red);background:rgba(239,68,68,0.12);color:var(--red); }
+.quiz-result {
+  text-align:center;padding:1.5rem;
+  background:var(--bg2);border-radius:var(--r);margin-top:1rem;
+}
+.quiz-score { font-family:var(--font);font-size:48px;font-weight:800; }
+.quiz-score.good { color:var(--green); }
+.quiz-score.med { color:var(--gold); }
+.quiz-score.bad { color:var(--red); }
+
+/* PROFILE */
+.profile-hero {
+  display:flex;align-items:center;gap:1.5rem;padding:2rem;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  margin-bottom:1rem;
+}
+.profile-big-av {
+  width:72px;height:72px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-family:var(--font);font-weight:800;font-size:28px;flex-shrink:0;
+}
+.profile-name { font-family:var(--font);font-weight:800;font-size:28px;letter-spacing:-1px; }
+.profile-rank { font-size:14px;color:var(--text2); }
+
+/* STATS MINI */
+.stat-mini {
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:1rem;text-align:center;
+}
+.stat-mini-num { font-family:var(--font);font-weight:800;font-size:28px; }
+.stat-mini-lbl { font-size:11px;color:var(--text2);margin-top:3px;text-transform:uppercase;letter-spacing:0.5px; }
+
+/* CHART */
+.chart-wrap { position:relative;height:180px; }
+canvas { width:100%!important; }
+
+/* BADGES */
+.badges-grid { display:flex;flex-wrap:wrap;gap:8px; }
+.badge-item {
+  display:flex;align-items:center;gap:8px;padding:8px 14px;
+  border-radius:99px;border:1px solid var(--border);background:var(--bg2);
+  font-size:12px;font-weight:500;transition:all .2s;
+}
+.badge-item.unlocked { border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.08);color:var(--gold); }
+.badge-item.locked { opacity:0.4; }
+
+/* STREAK HEATMAP */
+.heatmap { display:grid;grid-template-columns:repeat(30,1fr);gap:3px;margin-top:8px; }
+.hm-cell {
+  aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,0.05);transition:all .2s;cursor:default;
+}
+.hm-cell.day1 { background:rgba(124,92,252,0.25); }
+.hm-cell.day2 { background:rgba(124,92,252,0.45); }
+.hm-cell.day3 { background:rgba(124,92,252,0.65); }
+.hm-cell.day4 { background:rgba(192,132,252,0.85); }
+.hm-cell:hover { transform:scale(1.3); }
+
+/* ASSIDUITÉ */
+.assid-row { display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border); }
+.assid-row:last-child { border-bottom:none; }
+.assid-stars { display:flex;gap:2px; }
+.star { font-size:12px; }
+.star.on { color:var(--gold); }
+.star.off { color:var(--border2); }
+
+/* TODAY BANNER */
+.today-banner {
+  background:linear-gradient(135deg,rgba(124,92,252,0.15),rgba(192,132,252,0.1));
+  border:1px solid rgba(124,92,252,0.3);border-radius:var(--r2);
+  padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1rem;
+}
+.today-txt h3 { font-family:var(--font);font-weight:700;font-size:16px; }
+.today-txt p { font-size:13px;color:var(--text2);margin-top:3px; }
+.btn-checkin {
+  background:var(--accent);color:#fff;border:none;border-radius:12px;
+  padding:10px 20px;font-family:var(--font);font-weight:600;font-size:14px;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.btn-checkin:hover { background:var(--accent2);transform:translateY(-1px); }
+.btn-checkin:disabled { opacity:0.5;cursor:default;transform:none; }
+
+/* TOAST */
+.toast {
+  position:fixed;bottom:2rem;right:2rem;z-index:300;
+  background:var(--card);border:1px solid var(--border2);border-radius:var(--r);
+  padding:14px 18px;font-size:14px;transform:translateY(100px);opacity:0;
+  transition:all .3s cubic-bezier(.16,1,.3,1);max-width:320px;
+}
+.toast.show { transform:translateY(0);opacity:1; }
+.toast-icon { font-size:18px;margin-right:8px; }
+
+/* ADMIN CONFIG NOTE */
+.config-note {
+  background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);
+  border-radius:var(--r);padding:1rem 1.25rem;font-size:13px;color:#93c5fd;
+  margin-bottom:1rem;
+}
+.config-note code { background:rgba(255,255,255,0.1);padding:1px 6px;border-radius:4px;font-family:monospace; }
+
+/* SPINNER */
+.spin { animation:spin 1s linear infinite;display:inline-block; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* ANIM */
+@keyframes fadeUp { from { opacity:0;transform:translateY(20px); } to { opacity:1;transform:translateY(0); } }
+.fadeUp { animation:fadeUp .4s ease both; }
+.d1 { animation-delay:.05s; }
+.d2 { animation-delay:.1s; }
+.d3 { animation-delay:.15s; }
+.d4 { animation-delay:.2s; }
+
+/* RESPONSIVE */
+@media(max-width:700px) {
+  .grid-2,.grid-3 { grid-template-columns:1fr; }
+  .profile-hero { flex-direction:column;text-align:center; }
+}
 </style>
 </head>
 <body>
+<div class="glow-bg"></div>
+
+<!-- NAV -->
 <nav>
   <div class="nav-logo">LA <span>COURSE</span></div>
   <div class="nav-tabs">
     <button class="nav-tab active" onclick="goTo('accueil')">Accueil</button>
     <button class="nav-tab" onclick="goTo('classement')">Classement</button>
     <button class="nav-tab" onclick="goTo('formations')">Formations</button>
+    <button class="nav-tab" onclick="goTo('profil')">Mon profil</button>
+  </div>
+  <div class="nav-user" id="nav-user-info">
+    <span id="nav-name" style="display:none"></span>
   </div>
 </nav>
+
 <main>
-  <div class="page active" id="p-accueil">
-    <div id="login-section">
-      <div class="hero">
-        <h1>Entre dans<br><em>la course</em></h1>
-        <div class="join-box">
-          <input type="text" id="join-input" placeholder="Ton prénom...">
-          <button class="btn-primary" onclick="joinRace()">Rejoindre</button>
+
+<!-- ACCUEIL -->
+<div class="page active" id="p-accueil">
+  <div id="login-section">
+    <div class="hero fadeUp">
+      <div class="hero-tag">🏁 Plateforme de formation</div>
+      <h1>Entre dans<br><em>la course</em></h1>
+      <p>Progresse sur les formations, accumule des points, débloques des badges, et reste dans le rythme avec ton streak quotidien.</p>
+      <div class="join-box">
+        <input type="text" id="join-input" placeholder="Ton prénom..." maxlength="20" onkeydown="if(event.key==='Enter')joinRace()">
+        <button class="btn-primary" onclick="joinRace()">Rejoindre →</button>
+      </div>
+    </div>
+    <div id="active-pills" class="active-pills fadeUp d2"></div>
+  </div>
+
+  <div id="dashboard-section" style="display:none">
+    <!-- Today banner -->
+    <div class="today-banner fadeUp">
+      <div class="today-txt">
+        <h3 id="today-greeting">Bonjour !</h3>
+        <p id="today-sub">Check-in pour garder ton streak 🔥</p>
+      </div>
+      <button class="btn-checkin" id="checkin-btn" onclick="doCheckin()">✓ Je suis là aujourd'hui</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid-3 fadeUp d1" style="margin-bottom:1rem;">
+      <div class="stat-mini">
+        <div class="stat-mini-num" id="dash-pts" style="color:var(--accent2)">0</div>
+        <div class="stat-mini-lbl">Points</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-mini-num" id="dash-streak" style="color:var(--gold)">0🔥</div>
+        <div class="stat-mini-lbl">Streak actuel</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-mini-num" id="dash-modules" style="color:var(--green)">0%</div>
+        <div class="stat-mini-lbl">Formations</div>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="grid-2 fadeUp d2" style="margin-bottom:1rem;">
+      <div class="card">
+        <div class="sec-header"><span class="sec-title" style="font-size:15px;">Progression</span></div>
+        <div class="chart-wrap"><canvas id="chart-radar"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="sec-header"><span class="sec-title" style="font-size:15px;">Points dans le temps</span></div>
+        <div class="chart-wrap"><canvas id="chart-line"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Streak heatmap -->
+    <div class="card fadeUp d3" style="margin-bottom:1rem;">
+      <div class="sec-header">
+        <span class="sec-title" style="font-size:15px;">Assiduité — 30 derniers jours</span>
+        <span id="streak-badge-dash" class="streak-badge">🔥 0 jours</span>
+      </div>
+      <div class="heatmap" id="heatmap-dash"></div>
+    </div>
+
+    <!-- Badges -->
+    <div class="card fadeUp d4">
+      <div class="sec-header"><span class="sec-title" style="font-size:15px;">Badges</span></div>
+      <div class="badges-grid" id="badges-dash"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASSEMENT -->
+<div class="page" id="p-classement">
+  <div class="sec-header fadeUp">
+    <span class="sec-title">Classement général</span>
+    <span class="sec-badge" id="lb-count">— coureurs</span>
+  </div>
+  <div id="leaderboard-list" class="fadeUp"></div>
+</div>
+
+<!-- FORMATIONS -->
+<div class="page" id="p-formations">
+  <div class="config-note">
+    🔧 <strong>Config :</strong> Modifie le tableau <code>FORMATIONS</code> dans le JS pour ajouter tes vrais liens.
+  </div>
+  <div id="formations-list" class="grid-auto fadeUp"></div>
+</div>
+
+<!-- PROFIL -->
+<div class="page" id="p-profil">
+  <div id="profil-content" class="fadeUp"></div>
+</div>
+
+</main>
+
+<!-- QUIZ OVERLAY -->
+<div class="quiz-overlay" id="quiz-overlay">
+  <div class="quiz-box">
+    <div class="quiz-title" id="quiz-title">Quiz</div>
+    <div class="quiz-sub" id="quiz-sub">Réponds aux questions pour valider la formation.</div>
+    <div id="quiz-questions"></div>
+    <div id="quiz-result" style="display:none" class="quiz-result">
+      <div class="quiz-score" id="quiz-score-num">85%</div>
+      <div id="quiz-score-msg" style="margin:8px 0;font-size:15px;"></div>
+      <div id="quiz-pts-earned" style="font-size:13px;color:var(--text2);margin-bottom:1rem;"></div>
+      <button class="btn-primary" onclick="closeQuiz()">Fermer</button>
+    </div>
+    <div id="quiz-actions" style="display:flex;gap:10px;margin-top:1.5rem;justify-content:flex-end;">
+      <button class="btn-link" onclick="closeQuiz()">Annuler</button>
+      <button class="btn-primary" id="quiz-submit-btn" onclick="submitQuiz()">Valider →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="toast-icon" id="toast-icon">✓</span><span id="toast-msg"></span></div>
+
+<!-- CHART.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+
+// ============================================================
+// ⚙️ CONFIGURATION — À MODIFIER
+// ============================================================
+
+// 🔗 Remplace cette URL par ton Google Apps Script déployé
+// Exemple : 'https://script.google.com/macros/s/XXXX/exec'
+const SCRIPT_URL = '';
+
+// 📚 Tes formations — ajoute/modifie ici
+const FORMATIONS = [
+  {
+    id: 'f1',
+    icon: '📐',
+    title: 'Introduction aux bases',
+    desc: 'Les fondamentaux pour bien démarrer',
+    duree: '45 min',
+    pts: 10,
+    url: 'https://example.com/formation1',
+    quiz: [
+      { q: "Qu'est-ce qui est le plus important dans ce module ?", opts: ["La pratique régulière","Mémoriser tout","Aller vite","Rien"], ans: 0 },
+      { q: "Combien de fois faut-il réviser pour bien retenir ?", opts: ["Une seule fois","Jamais","Plusieurs fois espacées","Le jour du contrôle"], ans: 2 }
+    ]
+  },
+  {
+    id: 'f2',
+    icon: '🧠',
+    title: 'Techniques avancées',
+    desc: 'Approfondissement des concepts clés',
+    duree: '1h20',
+    pts: 15,
+    url: 'https://example.com/formation2',
+    quiz: [
+      { q: "Quelle méthode est la plus efficace pour apprendre ?", opts: ["Relire ses notes","Tester ses connaissances","Regarder des vidéos","Faire des résumés"], ans: 1 },
+      { q: "Le spaced repetition consiste à :", opts: ["Réviser beaucoup la veille","Espacer les révisions dans le temps","Réviser une seule fois","Apprendre avec un ami"], ans: 1 }
+    ]
+  },
+  {
+    id: 'f3',
+    icon: '🎯',
+    title: 'Mise en pratique',
+    desc: 'Exercices et cas concrets',
+    duree: '1h',
+    pts: 12,
+    url: 'https://example.com/formation3',
+    quiz: [
+      { q: "La meilleure façon d'apprendre c'est :", opts: ["Lire","Pratiquer","Écouter","Observer"], ans: 1 }
+    ]
+  },
+  {
+    id: 'f4',
+    icon: '🚀',
+    title: 'Projet final',
+    desc: 'Synthèse et application complète',
+    duree: '2h',
+    pts: 20,
+    url: 'https://example.com/formation4',
+    quiz: [
+      { q: "Un bon projet final doit :", opts: ["Être parfait","Montrer ce qu'on a appris","Être le plus court possible","Copier un exemple"], ans: 1 },
+      { q: "Après le projet, il faut :", opts: ["Tout oublier","Ne rien changer","Faire une rétrospective","Recommencer de zéro"], ans: 2 }
+    ]
+  },
+];
+
+const ALL_BADGES = [
+  { id:'first', icon:'🚀', label:'Lanceur', desc:'1ère formation terminée' },
+  { id:'streak7', icon:'🔥', label:'Flamme', desc:'7 jours de suite' },
+  { id:'streak14', icon:'💥', label:'En feu', desc:'14 jours de suite' },
+  { id:'perfect', icon:'💯', label:'Perfectionniste', desc:'100% à un quiz' },
+  { id:'half', icon:'📚', label:'Mi-parcours', desc:'50% des formations' },
+  { id:'done', icon:'👑', label:'Champion', desc:'100% des formations' },
+  { id:'speedy', icon:'⚡', label:'Éclair', desc:'2 formations en 1 jour' },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentUser = null;
+let allData = {}; // { nomEleve: { pts, streak, maxStreak, checkins:[], completions:{fId:{score,date}}, badges:[] } }
+let currentQuizFormation = null;
+let quizAnswers = {};
+let chartRadar = null, chartLine = null;
+
+// ============================================================
+// COLORS
+// ============================================================
+const AV_COLORS = [
+  {bg:'#2d1f6e',fg:'#c084fc'},{bg:'#0f3d2e',fg:'#34d399'},{bg:'#3d1515',fg:'#f87171'},
+  {bg:'#2d2000',fg:'#fbbf24'},{bg:'#0f2d4a',fg:'#60a5fa'},{bg:'#2d0f2d',fg:'#e879f9'},
+  {bg:'#1a2d0f',fg:'#86efac'},{bg:'#3d2800',fg:'#fb923c'},
+];
+function getColor(name) {
+  let h=0; for(let c of name) h=(h*31+c.charCodeAt(0))%AV_COLORS.length;
+  return AV_COLORS[h];
+}
+function avatar(name,size=38) {
+  const c=getColor(name);
+  return `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${c.bg};color:${c.fg};display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:700;font-size:${Math.round(size*0.35)}px;flex-shrink:0;">${name[0].toUpperCase()}</div>`;
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function today() { return new Date().toISOString().split('T')[0]; }
+function pct(r) { return FORMATIONS.length ? Math.round(Object.keys(r.completions||{}).length/FORMATIONS.length*100) : 0; }
+function totalPts(r) { return r.pts || 0; }
+
+function showToast(msg, icon='✓') {
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  document.getElementById('toast-icon').textContent=icon;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function goTo(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('p-'+page).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>{ if(t.textContent.toLowerCase().includes(page.slice(0,5).toLowerCase())) t.classList.add('active'); });
+  if(page==='classement') renderLeaderboard();
+  if(page==='formations') renderFormations();
+  if(page==='profil') renderProfil();
+  if(page==='accueil' && currentUser) renderDashboard();
+}
+
+// ============================================================
+// LOCAL STORAGE (fallback si pas de Google Sheets)
+// ============================================================
+function loadLocal() {
+  try { return JSON.parse(localStorage.getItem('lacourse_data')||'{}'); } catch(e) { return {}; }
+}
+function saveLocal() {
+  localStorage.setItem('lacourse_data', JSON.stringify(allData));
+}
+function loadCurrentUser() {
+  return localStorage.getItem('lacourse_user')||null;
+}
+
+// ============================================================
+// GOOGLE SHEETS SYNC (optionnel)
+// ============================================================
+async function syncToSheets(action, payload) {
+  if(!SCRIPT_URL) return; // pas encore configuré
+  try {
+    await fetch(SCRIPT_URL, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action, payload})
+    });
+  } catch(e) { console.log('Sheets sync failed (local only)'); }
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  allData = loadLocal();
+  currentUser = loadCurrentUser();
+  renderActivePills();
+  if(currentUser && allData[currentUser]) {
+    showDashboard();
+  }
+}
+
+// ============================================================
+// JOIN
+// ============================================================
+function joinRace() {
+  const val = document.getElementById('join-input').value.trim();
+  if(!val) return;
+  const name = val.charAt(0).toUpperCase()+val.slice(1).toLowerCase();
+  if(!allData[name]) {
+    allData[name] = { pts:0, streak:0, maxStreak:0, checkins:[], completions:{}, badges:[], ptsHistory:[] };
+  }
+  currentUser = name;
+  localStorage.setItem('lacourse_user', name);
+  saveLocal();
+  syncToSheets('join', {name});
+  renderActivePills();
+  showDashboard();
+  showToast(`Bienvenue ${name} ! 🎉`, '🏁');
+}
+
+function renderActivePills() {
+  const c = document.getElementById('active-pills');
+  if(!c) return;
+  const names = Object.keys(allData);
+  c.innerHTML = names.length ? names.map(n=>`
+    <div class="pill" onclick="quickView('${n}')">
+      ${avatar(n,22)}
+      <span>${n}</span>
+      <span class="pill-pct">${pct(allData[n])}%</span>
+    </div>`).join('') : '';
+}
+
+function quickView(name) {
+  if(!currentUser) { document.getElementById('join-input').value=name; joinRace(); return; }
+  currentUser=name; localStorage.setItem('lacourse_user',name);
+  showDashboard();
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function showDashboard() {
+  document.getElementById('login-section').style.display='none';
+  document.getElementById('dashboard-section').style.display='block';
+  document.getElementById('nav-name').style.display='block';
+  document.getElementById('nav-name').textContent=currentUser;
+  goTo('accueil');
+  renderDashboard();
+}
+
+function renderDashboard() {
+  if(!currentUser || !allData[currentUser]) return;
+  const r = allData[currentUser];
+  const p = pct(r);
+  const streak = calcStreak(r.checkins||[]);
+  r.streak = streak;
+
+  // greeting
+  const h = new Date().getHours();
+  const gr = h<12?'Bonjour':'Bonsoir';
+  document.getElementById('today-greeting').textContent = `${gr}, ${currentUser} !`;
+
+  // check checkin
+  const todayStr = today();
+  const already = (r.checkins||[]).includes(todayStr);
+  const btn = document.getElementById('checkin-btn');
+  btn.disabled = already;
+  btn.textContent = already ? '✓ Déjà check-in !' : '✓ Je suis là aujourd\'hui';
+  document.getElementById('today-sub').textContent = already
+    ? `Streak actuel : ${streak} jour${streak>1?'s':''} 🔥`
+    : 'Check-in pour garder ton streak 🔥';
+
+  // stats
+  document.getElementById('dash-pts').textContent = totalPts(r);
+  document.getElementById('dash-streak').textContent = streak+'🔥';
+  document.getElementById('dash-modules').textContent = p+'%';
+  document.getElementById('streak-badge-dash').textContent = `🔥 ${streak} jour${streak>1?'s':''}`;
+
+  // heatmap
+  renderHeatmap('heatmap-dash', r.checkins||[]);
+
+  // badges
+  checkAndUpdateBadges(r);
+  renderBadgesDash(r);
+
+  // charts
+  setTimeout(()=>{ renderRadarChart(r); renderLineChart(r); }, 100);
+}
+
+// ============================================================
+// CHECKIN
+// ============================================================
+function doCheckin() {
+  if(!currentUser) return;
+  const r = allData[currentUser];
+  const todayStr = today();
+  if(!(r.checkins||[]).includes(todayStr)) {
+    if(!r.checkins) r.checkins=[];
+    r.checkins.push(todayStr);
+    r.pts = (r.pts||0) + 2;
+    if(!r.ptsHistory) r.ptsHistory=[];
+    r.ptsHistory.push({date:todayStr, pts:r.pts});
+  }
+  saveLocal();
+  syncToSheets('checkin', {name:currentUser, date:todayStr});
+  showToast('+2 points ! Streak maintenu 🔥', '🔥');
+  renderDashboard();
+}
+
+// ============================================================
+// STREAK CALC
+// ============================================================
+function calcStreak(checkins) {
+  if(!checkins||!checkins.length) return 0;
+  const sorted = [...checkins].sort().reverse();
+  const t = today();
+  let streak=0, d=new Date(t);
+  for(let i=0;i<60;i++) {
+    const ds = d.toISOString().split('T')[0];
+    if(sorted.includes(ds)) { streak++; d.setDate(d.getDate()-1); }
+    else if(i===0) { d.setDate(d.getDate()-1); } // allow today not yet checked
+    else break;
+  }
+  return streak;
+}
+
+// ============================================================
+// HEATMAP
+// ============================================================
+function renderHeatmap(id, checkins) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  let html='';
+  const t = new Date();
+  for(let i=29;i>=0;i--) {
+    const d = new Date(t); d.setDate(t.getDate()-i);
+    const ds = d.toISOString().split('T')[0];
+    const hits = checkins.filter(c=>c===ds).length;
+    const cls = hits>=4?'day4':hits>=3?'day3':hits>=2?'day2':hits>=1?'day1':'';
+    const dd = d.toLocaleDateString('fr',{day:'numeric',month:'short'});
+    html+=`<div class="hm-cell ${cls}" title="${dd}: ${hits} activité${hits>1?'s':''}"></div>`;
+  }
+  el.innerHTML=html;
+}
+
+// ============================================================
+// BADGES
+// ============================================================
+function checkAndUpdateBadges(r) {
+  if(!r.badges) r.badges=[];
+  const streak=calcStreak(r.checkins||[]);
+  const doneCount=Object.keys(r.completions||{}).length;
+  const has=id=>r.badges.includes(id);
+  const add=id=>{ if(!has(id)){ r.badges.push(id); showToast(`Badge débloqué : ${ALL_BADGES.find(b=>b.id===id)?.label} !`,'🏆'); } };
+  if(doneCount>=1) add('first');
+  if(streak>=7) add('streak7');
+  if(streak>=14) add('streak14');
+  if(doneCount>=Math.ceil(FORMATIONS.length/2)) add('half');
+  if(doneCount>=FORMATIONS.length) add('done');
+  // perfect & speedy are set from quiz/completion
+}
+
+function renderBadgesDash(r) {
+  const el=document.getElementById('badges-dash');
+  if(!el) return;
+  el.innerHTML=ALL_BADGES.map(b=>`
+    <div class="badge-item ${(r.badges||[]).includes(b.id)?'unlocked':'locked'}">
+      <span>${b.icon}</span><span>${b.label}</span>
+    </div>`).join('');
+}
+
+// ============================================================
+// CHARTS
+// ============================================================
+function renderRadarChart(r) {
+  const el=document.getElementById('chart-radar');
+  if(!el) return;
+  if(chartRadar) chartRadar.destroy();
+  const labels=FORMATIONS.map(f=>f.title.split(' ').slice(0,2).join(' '));
+  const data=FORMATIONS.map(f=>r.completions&&r.completions[f.id]?r.completions[f.id].score||0:0);
+  chartRadar=new Chart(el,{
+    type:'radar',
+    data:{labels,datasets:[{
+      label:'Score',data,
+      borderColor:'#7c5cfc',backgroundColor:'rgba(124,92,252,0.15)',
+      pointBackgroundColor:'#c084fc',borderWidth:2,pointRadius:4,
+    }]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      scales:{r:{grid:{color:'rgba(255,255,255,0.07)'},ticks:{display:false},pointLabels:{color:'#9090b0',font:{size:10}},suggestedMin:0,suggestedMax:100}},
+      plugins:{legend:{display:false}},
+    }
+  });
+}
+
+function renderLineChart(r) {
+  const el=document.getElementById('chart-line');
+  if(!el) return;
+  if(chartLine) chartLine.destroy();
+  const hist=r.ptsHistory||[];
+  const labels=hist.length?hist.map(h=>h.date.slice(5)):['Auj.'];
+  const data=hist.length?hist.map(h=>h.pts):[0];
+  chartLine=new Chart(el,{
+    type:'line',
+    data:{labels,datasets:[{
+      label:'Points',data,
+      borderColor:'#c084fc',backgroundColor:'rgba(192,132,252,0.1)',
+      borderWidth:2,pointRadius:3,pointBackgroundColor:'#c084fc',fill:true,tension:0.4
+    }]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#5a5a7a',font:{size:10},maxTicksLimit:6}},
+        y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#5a5a7a',font:{size:10}}}
+      },
+      plugins:{legend:{display:false}},
+    }
+  });
+}
+
+// ============================================================
+// LEADERBOARD
+// ============================================================
+function renderLeaderboard() {
+  const sorted=Object.entries(allData).sort((a,b)=>totalPts(b[1])-totalPts(a[1]));
+  document.getElementById('lb-count').textContent=`${sorted.length} coureur${sorted.length>1?'s':''}`;
+  const rankCls=['g','s','b'];
+  const rankIcon=['🥇','🥈','🥉'];
+  document.getElementById('leaderboard-list').innerHTML=sorted.map(([name,r],i)=>{
+    const p=pct(r); const fill=p>=80?'#10b981':p>=50?'#f59e0b':'#7c5cfc';
+    return `<div class="lb-row ${i===0?'top1':''}" onclick="viewProfile('${name}')">
+      <div class="lb-rank ${rankCls[i]||''}">${rankIcon[i]||'#'+(i+1)}</div>
+      ${avatar(name)}
+      <div class="lb-info">
+        <div class="lb-name">${name}</div>
+        <div class="lb-sub">${Object.keys(r.completions||{}).length}/${FORMATIONS.length} formations · streak ${calcStreak(r.checkins||[])}🔥</div>
+      </div>
+      <div class="pbar-wrap">
+        <div class="pbar-track"><div class="pbar-fill" style="width:${p}%;background:${fill};"></div></div>
+        <div class="pbar-label"><span>${p}%</span><span>${Object.keys(r.completions||{}).length} modules</span></div>
+      </div>
+      <div class="lb-right">
+        <div class="lb-pts">${totalPts(r)}</div>
+        <div class="lb-pts-lbl">pts</div>
+      </div>
+    </div>`;
+  }).join('')||'<p style="color:var(--text2);text-align:center;padding:2rem;">Personne n\'a encore rejoint la course.</p>';
+}
+
+// ============================================================
+// FORMATIONS
+// ============================================================
+function renderFormations() {
+  const r=currentUser&&allData[currentUser]?allData[currentUser]:null;
+  document.getElementById('formations-list').innerHTML=FORMATIONS.map(f=>{
+    const completers=Object.entries(allData).filter(([n,d])=>d.completions&&d.completions[f.id]);
+    const myDone=r&&r.completions&&r.completions[f.id];
+    const p=Math.round(completers.length/Math.max(Object.keys(allData).length,1)*100);
+    const avs=completers.slice(0,4).map(([n])=>{const c=getColor(n);return `<div class="fc-av" style="background:${c.bg};color:${c.fg};">${n[0]}</div>`;}).join('');
+    return `<div class="formation-card">
+      <div class="fc-header">
+        <div class="fc-icon">${f.icon}</div>
+        <div>
+          <div class="fc-title">${f.title}</div>
+          <div class="fc-meta">${f.duree} · ${f.pts} pts</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:1rem;">${f.desc}</p>
+      ${myDone?`<div style="font-size:12px;color:var(--green);margin-bottom:8px;">✓ Terminée — Score : ${myDone.score}%</div>`:''}
+      <div class="fc-completions">
+        <div class="fc-avatars">${avs}</div>
+        <div class="fc-pbar-wrap" style="flex:1;margin-left:${completers.length?'6px':'0'};">
+          <div class="pbar-track"><div class="pbar-fill" style="width:${p}%;background:var(--accent);"></div></div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px;">${p}% de la classe a terminé</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:1rem;">
+        <a href="${f.url}" target="_blank" class="btn-link">📖 Voir la formation ↗</a>
+        ${!myDone&&currentUser?`<button class="btn-done" onclick="openQuiz('${f.id}')">✓ J'ai terminé</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function openQuiz(fId) {
+  if(!currentUser) { showToast('Rejoins la course d\'abord !','⚠️'); return; }
+  currentQuizFormation = FORMATIONS.find(f=>f.id===fId);
+  if(!currentQuizFormation) return;
+  quizAnswers={};
+  document.getElementById('quiz-title').textContent=currentQuizFormation.title;
+  document.getElementById('quiz-sub').textContent=`${currentQuizFormation.quiz.length} question${currentQuizFormation.quiz.length>1?'s':''} · +${currentQuizFormation.pts} pts si réussi`;
+  document.getElementById('quiz-result').style.display='none';
+  document.getElementById('quiz-actions').style.display='flex';
+  document.getElementById('quiz-questions').innerHTML=currentQuizFormation.quiz.map((q,qi)=>`
+    <div class="q-item" id="q-${qi}">
+      <div class="q-text">${qi+1}. ${q.q}</div>
+      <div class="q-opts">
+        ${q.opts.map((o,oi)=>`<div class="q-opt" id="opt-${qi}-${oi}" onclick="selectOpt(${qi},${oi})">${o}</div>`).join('')}
+      </div>
+    </div>`).join('');
+  document.getElementById('quiz-overlay').classList.add('open');
+}
+
+function selectOpt(qi,oi) {
+  // deselect others in same question
+  const q=currentQuizFormation.quiz[qi];
+  q.opts.forEach((_,i)=>document.getElementById(`opt-${qi}-${i}`)?.classList.remove('selected'));
+  document.getElementById(`opt-${qi}-${oi}`)?.classList.add('selected');
+  quizAnswers[qi]=oi;
+}
+
+function submitQuiz() {
+  const q=currentQuizFormation;
+  if(Object.keys(quizAnswers).length<q.quiz.length) { showToast('Réponds à toutes les questions !','⚠️'); return; }
+  let correct=0;
+  q.quiz.forEach((qu,qi)=>{
+    const sel=document.getElementById(`opt-${qi}-${quizAnswers[qi]}`);
+    const corr=document.getElementById(`opt-${qi}-${qu.ans}`);
+    if(quizAnswers[qi]===qu.ans) { correct++; sel?.classList.add('correct'); }
+    else { sel?.classList.add('wrong'); corr?.classList.add('correct'); }
+    // disable all opts
+    qu.opts.forEach((_,i)=>{ const el=document.getElementById(`opt-${qi}-${i}`); if(el) el.style.pointerEvents='none'; });
+  });
+  const score=Math.round(correct/q.quiz.length*100);
+  const r=allData[currentUser];
+  // save completion
+  if(!r.completions) r.completions={};
+  r.completions[q.id]={score, date:today()};
+  // points
+  let ptsEarned=q.pts;
+  if(score===100) ptsEarned+=10;
+  else if(score>=80) ptsEarned+=5;
+  r.pts=(r.pts||0)+ptsEarned;
+  if(!r.ptsHistory) r.ptsHistory=[];
+  r.ptsHistory.push({date:today(),pts:r.pts});
+  // badges
+  if(score===100) { if(!r.badges) r.badges=[]; if(!r.badges.includes('perfect')) r.badges.push('perfect'); }
+  // speedy : 2 formations dans le même jour
+  const todayDone=Object.values(r.completions).filter(c=>c.date===today()).length;
+  if(todayDone>=2 && !r.badges.includes('speedy')) r.badges.push('speedy');
+  checkAndUpdateBadges(r);
+  saveLocal();
+  syncToSheets('completion',{name:currentUser,fId:q.id,score,pts:r.pts});
+  // show result
+  const numEl=document.getElementById('quiz-score-num');
+  numEl.textContent=score+'%';
+  numEl.className='quiz-score '+(score>=80?'good':score>=50?'med':'bad');
+  document.getElementById('quiz-score-msg').textContent=score>=80?'Excellent travail ! 🎉':score>=50?'Pas mal, continue !':'Relis la formation et réessaie';
+  document.getElementById('quiz-pts-earned').textContent=`+${ptsEarned} points gagnés`;
+  document.getElementById('quiz-result').style.display='block';
+  document.getElementById('quiz-actions').style.display='none';
+}
+
+function closeQuiz() {
+  document.getElementById('quiz-overlay').classList.remove('open');
+  renderFormations();
+  renderDashboard();
+}
+
+// ============================================================
+// PROFIL
+// ============================================================
+function viewProfile(name) {
+  currentUser=name; localStorage.setItem('lacourse_user',name);
+  goTo('profil');
+}
+
+function renderProfil() {
+  if(!currentUser||!allData[currentUser]) {
+    document.getElementById('profil-content').innerHTML='<p style="color:var(--text2);text-align:center;padding:3rem;">Rejoins la course pour voir ton profil.</p>';
+    return;
+  }
+  const r=allData[currentUser];
+  const streak=calcStreak(r.checkins||[]);
+  const p=pct(r);
+  const rank=Object.entries(allData).sort((a,b)=>totalPts(b[1])-totalPts(a[1])).findIndex(([n])=>n===currentUser)+1;
+  const c=getColor(currentUser);
+
+  // assiduité (dernier 7 jours)
+  const days=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+  let assidRows='';
+  for(let i=6;i>=0;i--) {
+    const d=new Date(); d.setDate(d.getDate()-i);
+    const ds=d.toISOString().split('T')[0];
+    const dn=days[d.getDay()===0?6:d.getDay()-1];
+    const done=(r.checkins||[]).includes(ds);
+    const stars=done?Math.min(5,3+Math.round(Math.random()*2)):0; // dummy stars, remplace par vrai scoring
+    assidRows+=`<div class="assid-row">
+      <span style="font-size:13px;font-weight:500;width:30px;color:var(--text2)">${dn}</span>
+      <span style="font-size:12px;color:var(--text3);width:80px;">${ds.slice(5)}</span>
+      <div class="assid-stars">${[1,2,3,4,5].map(s=>`<span class="star ${s<=stars?'on':'off'}">★</span>`).join('')}</div>
+      <span style="margin-left:8px;font-size:12px;color:${done?'var(--green)':'var(--text3)'};">${done?'✓ Présent':'—'}</span>
+    </div>`;
+  }
+
+  document.getElementById('profil-content').innerHTML=`
+    <div class="profile-hero fadeUp">
+      <div class="profile-big-av" style="background:${c.bg};color:${c.fg};">${currentUser[0].toUpperCase()}</div>
+      <div>
+        <div class="profile-name">${currentUser}</div>
+        <div class="profile-rank">#${rank} au classement · ${Object.keys(allData).length} coureurs</div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+          ${(r.badges||[]).map(bid=>{ const b=ALL_BADGES.find(x=>x.id===bid); return b?`<span class="streak-badge" style="font-size:11px;">${b.icon} ${b.label}</span>`:''; }).join('')}
         </div>
       </div>
     </div>
-    <div id="dashboard-section" style="display:none">
-      <div class="grid-3">
-        <div class="stat-mini"><div class="stat-mini-num" id="d-pts">0</div><div>Points</div></div>
-        <div class="stat-mini"><div class="stat-mini-num" id="d-streak">0🔥</div><div>Streak</div></div>
+
+    <div class="grid-3 fadeUp d1" style="margin-bottom:1rem;">
+      <div class="stat-mini"><div class="stat-mini-num" style="color:var(--accent2);">${totalPts(r)}</div><div class="stat-mini-lbl">Points total</div></div>
+      <div class="stat-mini"><div class="stat-mini-num" style="color:var(--gold);">${streak}🔥</div><div class="stat-mini-lbl">Streak actuel</div></div>
+      <div class="stat-mini"><div class="stat-mini-num" style="color:var(--green);">${p}%</div><div class="stat-mini-lbl">Progression</div></div>
+    </div>
+
+    <div class="grid-2 fadeUp d2" style="margin-bottom:1rem;">
+      <div class="card">
+        <div class="sec-title" style="font-size:15px;margin-bottom:1rem;">Formations</div>
+        ${FORMATIONS.map(f=>{
+          const done=r.completions&&r.completions[f.id];
+          return `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+            <div style="width:20px;height:20px;border-radius:50%;border:1.5px solid ${done?'var(--green)':'var(--border2)'};background:${done?'rgba(16,185,129,0.15)':'transparent'};display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--green);flex-shrink:0;">${done?'✓':''}</div>
+            <span style="flex:1;font-size:13px;">${f.icon} ${f.title}</span>
+            ${done?`<span style="font-size:12px;color:var(--text2);">${done.score}%</span>`:''}
+          </div>`;
+        }).join('')}
       </div>
-      <div class="card"><h3>Bienvenue dans ton espace de formation !</h3></div>
+      <div class="card">
+        <div class="sec-title" style="font-size:15px;margin-bottom:1rem;">Assiduité — 7 jours</div>
+        ${assidRows}
+        <div style="margin-top:1rem;">
+          <div class="sec-title" style="font-size:15px;margin-bottom:8px;">Badges</div>
+          <div class="badges-grid">
+            ${ALL_BADGES.map(b=>`<div class="badge-item ${(r.badges||[]).includes(b.id)?'unlocked':'locked'}" title="${b.desc}">${b.icon} ${b.label}</div>`).join('')}
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="page" id="p-classement">
-    <h2>Classement</h2>
-    <div id="lb-list"></div>
-  </div>
-  <div class="page" id="p-formations">
-    <h2>Formations disponibles</h2>
-    <div id="f-list" class="grid-3" style="margin-top:1rem;"></div>
-  </div>
-</main>
 
-<script>
-let currentUser = localStorage.getItem('user');
-let data = JSON.parse(localStorage.getItem('raceData') || '{}');
-
-const FORMATIONS = [
-  { id:'f1', title:'Les Bases', pts:10, icon:'📐' },
-  { id:'f2', title:'Expertise', pts:20, icon:'🚀' }
-];
-
-function goTo(p) {
-  document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('p-'+p).classList.add('active');
-}
-
-function joinRace() {
-  const name = document.getElementById('join-input').value.trim();
-  if(!name) return;
-  currentUser = name;
-  localStorage.setItem('user', name);
-  if(!data[name]) data[name] = { pts:0, streak:1 };
-  save();
-  showDash();
-}
-
-function save() { localStorage.setItem('raceData', JSON.stringify(data)); }
-
-function showDash() {
-  document.getElementById('login-section').style.display='none';
-  document.getElementById('dashboard-section').style.display='block';
-  document.getElementById('d-pts').textContent = data[currentUser].pts;
-  renderFormations();
-  renderLB();
-}
-
-function renderFormations() {
-  document.getElementById('f-list').innerHTML = FORMATIONS.map(f=>`
-    <div class="card">
-      <h3>${f.icon} ${f.title}</h3>
-      <p>${f.pts} points à gagner</p>
-      <button class="btn-primary" style="margin-top:10px" onclick="addPts(${f.pts})">Terminer</button>
+    <div class="card fadeUp d3">
+      <div class="sec-title" style="font-size:15px;margin-bottom:8px;">Activité — 30 jours</div>
+      <div class="heatmap" id="heatmap-profil"></div>
     </div>
-  `).join('');
+  `;
+  renderHeatmap('heatmap-profil', r.checkins||[]);
 }
 
-function addPts(p) {
-  data[currentUser].pts += p;
-  save();
-  showDash();
-  alert('Points ajoutés !');
-}
-
-function renderLB() {
-  const sorted = Object.keys(data).sort((a,b)=>data[b].pts - data[a].pts);
-  document.getElementById('lb-list').innerHTML = sorted.map((n,i)=>`
-    <div class="lb-row">
-      <strong>#${i+1}</strong> ${n} - ${data[n].pts} pts
-    </div>
-  `).join('');
-}
-
-if(currentUser) showDash();
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
 </html>
