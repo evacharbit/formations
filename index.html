@@ -501,61 +501,159 @@ canvas { width:100%!important; }
 // ⚙️ CONFIGURATION — À MODIFIER
 // ============================================================
 
-// 🔗 Remplace cette URL par ton Google Apps Script déployé
-// Exemple : 'https://script.google.com/macros/s/XXXX/exec'
+// 🔗 Remplace cette URL par ton Google Apps Script déployé (/exec, pas /dev)
 const SCRIPT_URL = '';
 
 // 📚 Tes formations — ajoute/modifie ici
 const FORMATIONS = [
   {
     id: 'f1',
-    icon: '📐',
-    title: 'Introduction aux bases',
-    desc: 'Les fondamentaux pour bien démarrer',
-    duree: '45 min',
-    pts: 10,
-    url: 'https://example.com/formation1',
+    icon: '🧠',
+    title: 'MIT – Foundations of Machine Learning',
+    desc: 'Théorie ML, optimisation, matrices. Ultra math + implémentation from scratch. Une des formations les plus solides académiquement.',
+    niveau: 'Avancé',
+    duree: 'Auto-rythmé',
+    pts: 20,
+    url: 'https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/',
     quiz: [
-      { q: "Qu'est-ce qui est le plus important dans ce module ?", opts: ["La pratique régulière","Mémoriser tout","Aller vite","Rien"], ans: 0 },
-      { q: "Combien de fois faut-il réviser pour bien retenir ?", opts: ["Une seule fois","Jamais","Plusieurs fois espacées","Le jour du contrôle"], ans: 2 }
+      { q: "Que signifie l'optimisation dans le contexte du ML ?", opts: ["Rendre le code plus rapide","Minimiser une fonction de perte","Augmenter la taille du dataset","Supprimer les outliers"], ans: 1 },
+      { q: "Quelle opération est fondamentale en ML pour transformer les données ?", opts: ["La multiplication matricielle","Le tri alphabétique","La concaténation de strings","La récursion"], ans: 0 },
+      { q: "Qu'est-ce que le gradient descent ?", opts: ["Un algorithme de tri","Une technique pour monter une colline","Une méthode pour minimiser une fonction par itérations","Un type de réseau de neurones"], ans: 2 }
     ]
   },
   {
     id: 'f2',
-    icon: '🧠',
-    title: 'Techniques avancées',
-    desc: 'Approfondissement des concepts clés',
-    duree: '1h20',
-    pts: 15,
-    url: 'https://example.com/formation2',
+    icon: '🤖',
+    title: 'Hugging Face – LLM Course (Advanced)',
+    desc: 'LLM, NLP, fine-tuning, transformers. Très actuel (GPT, IA générative). Parfait si tu veux bosser en GenAI.',
+    niveau: 'Intermédiaire → Avancé',
+    duree: 'Auto-rythmé',
+    pts: 18,
+    url: 'https://huggingface.co/learn/nlp-course/',
     quiz: [
-      { q: "Quelle méthode est la plus efficace pour apprendre ?", opts: ["Relire ses notes","Tester ses connaissances","Regarder des vidéos","Faire des résumés"], ans: 1 },
-      { q: "Le spaced repetition consiste à :", opts: ["Réviser beaucoup la veille","Espacer les révisions dans le temps","Réviser une seule fois","Apprendre avec un ami"], ans: 1 }
+      { q: "Que signifie LLM ?", opts: ["Large Language Model","Low Level Machine","Linear Learning Method","Layered Logic Module"], ans: 0 },
+      { q: "Le fine-tuning consiste à :", opts: ["Entraîner un modèle from scratch","Adapter un modèle pré-entraîné à une tâche spécifique","Supprimer des couches du modèle","Compresser les poids du modèle"], ans: 1 },
+      { q: "L'architecture Transformer utilise principalement quel mécanisme ?", opts: ["La convolution","La récurrence","L'attention","La forêt aléatoire"], ans: 2 }
     ]
   },
   {
     id: 'f3',
-    icon: '🎯',
-    title: 'Mise en pratique',
-    desc: 'Exercices et cas concrets',
-    duree: '1h',
-    pts: 12,
-    url: 'https://example.com/formation3',
+    icon: '🧬',
+    title: 'DeepLearning.AI – Deep Learning Specialization',
+    desc: 'CNN, RNN, NLP, déploiement. Très orienté pratique + projets. Audit gratuit disponible sur Coursera.',
+    niveau: 'Intermédiaire → Avancé',
+    duree: 'Auto-rythmé',
+    pts: 18,
+    url: 'https://www.coursera.org/specializations/deep-learning',
     quiz: [
-      { q: "La meilleure façon d'apprendre c'est :", opts: ["Lire","Pratiquer","Écouter","Observer"], ans: 1 }
+      { q: "Un CNN est principalement utilisé pour :", opts: ["Analyser des séries temporelles","Traiter des images","Générer du texte","Faire du clustering"], ans: 1 },
+      { q: "Le problème du vanishing gradient touche particulièrement :", opts: ["Les CNN","Les réseaux peu profonds","Les RNN sur longues séquences","Les arbres de décision"], ans: 2 },
+      { q: "Le dropout est une technique de :", opts: ["Augmentation de données","Régularisation pour éviter l'overfitting","Optimisation du learning rate","Normalisation des couches"], ans: 1 }
     ]
   },
   {
     id: 'f4',
-    icon: '🚀',
-    title: 'Projet final',
-    desc: 'Synthèse et application complète',
-    duree: '2h',
-    pts: 20,
-    url: 'https://example.com/formation4',
+    icon: '📊',
+    title: 'Harvard – Data Science: Machine Learning',
+    desc: 'Modèles statistiques, ML appliqué. Très bon équilibre théorie / pratique sur edX.',
+    niveau: 'Intermédiaire → Avancé',
+    duree: 'Auto-rythmé',
+    pts: 15,
+    url: 'https://www.edx.org/learn/machine-learning/harvard-university-data-science-machine-learning',
     quiz: [
-      { q: "Un bon projet final doit :", opts: ["Être parfait","Montrer ce qu'on a appris","Être le plus court possible","Copier un exemple"], ans: 1 },
-      { q: "Après le projet, il faut :", opts: ["Tout oublier","Ne rien changer","Faire une rétrospective","Recommencer de zéro"], ans: 2 }
+      { q: "La validation croisée (cross-validation) sert à :", opts: ["Augmenter la vitesse d'entraînement","Evaluer la performance du modèle de manière robuste","Normaliser les features","Réduire la dimensionnalité"], ans: 1 },
+      { q: "Quel modèle est un bon point de départ pour la classification ?", opts: ["La régression logistique","Le K-means","L'ACP","Le DBSCAN"], ans: 0 },
+      { q: "Qu'est-ce que le biais dans un modèle ML ?", opts: ["Une erreur aléatoire","Une erreur systématique due à des hypothèses simplificatrices","Le nombre de paramètres","La taille du dataset"], ans: 1 }
+    ]
+  },
+  {
+    id: 'f5',
+    icon: '☁️',
+    title: 'Google – Advanced ML & LLM Courses',
+    desc: 'LLM, MLOps, cloud AI. Compétences directement utilisées en entreprise.',
+    niveau: 'Intermédiaire → Avancé',
+    duree: 'Auto-rythmé',
+    pts: 15,
+    url: 'https://cloud.google.com/learn/training/machinelearning-ai',
+    quiz: [
+      { q: "MLOps désigne :", opts: ["Un langage de programmation ML","Les pratiques DevOps appliquées au ML en production","Un framework de deep learning","Un type d'algorithme de clustering"], ans: 1 },
+      { q: "Vertex AI est :", opts: ["Un concurrent de Python","La plateforme ML de Google Cloud","Un modèle de langage","Un outil de visualisation"], ans: 1 },
+      { q: "Le monitoring d'un modèle en production surveille principalement :", opts: ["Le coût du serveur","La dérive des données (data drift)","La couleur de l'interface","Le nombre d'utilisateurs"], ans: 1 }
+    ]
+  },
+  {
+    id: 'f6',
+    icon: '🟦',
+    title: 'IBM – Applied Data Science (Coursera)',
+    desc: 'Python, ML, data viz, projets. Très orienté métier data. Audit gratuit disponible.',
+    niveau: 'Intermédiaire → Avancé',
+    duree: 'Auto-rythmé',
+    pts: 15,
+    url: 'https://www.coursera.org/professional-certificates/ibm-data-science',
+    quiz: [
+      { q: "Quelle librairie Python est incontournable pour la data viz ?", opts: ["NumPy","Matplotlib / Seaborn","Requests","Flask"], ans: 1 },
+      { q: "Pandas est principalement utilisé pour :", opts: ["Créer des APIs","Manipuler des tableaux de données","Entraîner des réseaux de neurones","Faire du web scraping"], ans: 1 },
+      { q: "Un projet data science commence typiquement par :", opts: ["Le déploiement","L'exploration et nettoyage des données (EDA)","La création d'une API","Le choix du modèle final"], ans: 1 }
+    ]
+  },
+  {
+    id: 'f7',
+    icon: '🧮',
+    title: 'Stanford – Databases: Advanced SQL',
+    desc: 'SQL avancé, optimisation, systèmes. Ultra utile pour data analyst / data engineer.',
+    niveau: 'Intermédiaire → Avancé',
+    duree: 'Auto-rythmé',
+    pts: 15,
+    url: 'https://online.stanford.edu/courses/soe-ydatabases0005-databases-advanced-topics-sql',
+    quiz: [
+      { q: "Une fenêtre (window function) en SQL permet de :", opts: ["Filtrer des lignes","Calculer des agrégats sans grouper les lignes","Créer des vues","Joindre deux tables"], ans: 1 },
+      { q: "Un index de base de données sert à :", opts: ["Stocker plus de données","Accélérer les requêtes de recherche","Chiffrer les données","Créer des relations entre tables"], ans: 1 },
+      { q: "La clause HAVING diffère de WHERE car elle filtre :", opts: ["Les colonnes","Les tables","Les groupes après agrégation","Les doublons"], ans: 2 }
+    ]
+  },
+  {
+    id: 'f8',
+    icon: '🐍',
+    title: 'Harvard – Web Programming with Python & JS',
+    desc: 'Backend, API, architecture web. Parfait pour compléter un profil data + tech.',
+    niveau: 'Intermédiaire',
+    duree: 'Auto-rythmé',
+    pts: 12,
+    url: 'https://cs50.harvard.edu/web/',
+    quiz: [
+      { q: "Une API REST utilise principalement quel protocole ?", opts: ["FTP","SMTP","HTTP","SSH"], ans: 2 },
+      { q: "Django est :", opts: ["Un langage de programmation","Un framework web Python","Une base de données","Un outil de visualisation"], ans: 1 },
+      { q: "Qu'est-ce qu'une requête POST ?", opts: ["Lire des données","Envoyer des données au serveur","Supprimer des données","Mettre à jour partiellement des données"], ans: 1 }
+    ]
+  },
+  {
+    id: 'f9',
+    icon: '🔬',
+    title: 'Coursera – Data Science Beyond the Basics',
+    desc: 'Deep learning, LLM, time series. Très complet sur les sujets modernes.',
+    niveau: 'Avancé',
+    duree: 'Auto-rythmé',
+    pts: 18,
+    url: 'https://www.coursera.org/browse/data-science',
+    quiz: [
+      { q: "Une série temporelle (time series) a comme particularité :", opts: ["D'avoir des labels","D'avoir une dépendance temporelle entre observations","D'etre toujours normale","D'avoir des colonnes catégorielles"], ans: 1 },
+      { q: "LSTM est un type de réseau adapté pour :", opts: ["La classification d'images","Les séquences et données temporelles","La détection d'anomalies en images","Les arbres de décision"], ans: 1 },
+      { q: "Le transfer learning consiste à :", opts: ["Transférer des données entre serveurs","Réutiliser un modèle pré-entraîné sur une nouvelle tâche","Changer le format des données","Exporter un modèle en production"], ans: 1 }
+    ]
+  },
+  {
+    id: 'f10',
+    icon: '📈',
+    title: '365 Data Science – Career Tracks',
+    desc: 'SQL, ML, BI, projets. Approche job-ready avec cas réels. Accès gratuit lors des free weeks.',
+    niveau: 'Intermédiaire → Avancé',
+    duree: 'Auto-rythmé',
+    pts: 12,
+    url: 'https://365datascience.com/',
+    quiz: [
+      { q: "BI (Business Intelligence) sert principalement à :", opts: ["Entraîner des modèles ML","Transformer les données en insights pour la prise de décision","Développer des APIs","Gérer des bases de données NoSQL"], ans: 1 },
+      { q: "Un dashboard BI efficace doit avant tout :", opts: ["Avoir beaucoup de graphiques","Répondre à une question métier précise","Etre le plus coloré possible","Afficher toutes les données disponibles"], ans: 1 },
+      { q: "Power BI et Tableau sont des outils de :", opts: ["Machine Learning","Visualisation et reporting","Développement web","Gestion de bases de données"], ans: 1 }
     ]
   },
 ];
@@ -927,7 +1025,10 @@ function renderFormations() {
           <div class="fc-meta">${f.duree} · ${f.pts} pts</div>
         </div>
       </div>
-      <p style="font-size:13px;color:var(--text2);margin-bottom:1rem;">${f.desc}</p>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:0.75rem;">${f.desc}</p>
+      <div style="margin-bottom:0.75rem;">
+        <span style="font-size:11px;padding:3px 10px;border-radius:99px;background:rgba(124,92,252,0.12);border:1px solid rgba(124,92,252,0.2);color:var(--accent2);">📶 ${f.niveau}</span>
+      </div>
       ${myDone?`<div style="font-size:12px;color:var(--green);margin-bottom:8px;">✓ Terminée — Score : ${myDone.score}%</div>`:''}
       <div class="fc-completions">
         <div class="fc-avatars">${avs}</div>
